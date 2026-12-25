@@ -4,8 +4,8 @@ enum FolderPicker {
 
     static func selectFolder() -> URL? {
         let panel = NSOpenPanel()
-        panel.title = "Output folder chuno — extract ki hui files yahan jayengi"
-        panel.prompt = "Yahi Folder"
+        panel.title = "Select output folder — extracted files will be saved here"
+        panel.prompt = "Select Folder"
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
