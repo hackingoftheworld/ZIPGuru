@@ -19,7 +19,7 @@ struct ContentView: View {
                     Text("ZIPGuru")
                         .font(.largeTitle)
                         .bold()
-                    Text("ZIP files aaram se extract karo — Intel + Apple Silicon, macOS 11 se latest tak")
+                    Text("Extract ZIP files with ease — Intel + Apple Silicon, macOS 11 or newer")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -28,21 +28,21 @@ struct ContentView: View {
 
             // Step 1
             HStack {
-                Button("1. ZIP Files Chuno") {
+                Button("1. Select ZIP Files") {
                     vm.addFiles(FilePicker.selectZipFiles())
                 }
                 .controlSize(.large)
                 .disabled(vm.isExtracting)
 
                 if !vm.zipFiles.isEmpty {
-                    Button("List Saaf Karo") { vm.clearList() }
+                    Button("Clear List") { vm.clearList() }
                         .disabled(vm.isExtracting)
                 }
 
                 Spacer()
 
                 if !vm.zipFiles.isEmpty {
-                    Text("\(vm.zipFiles.count) ZIP • \(vm.completedCount) ho gaya")
+                    Text("\(vm.zipFiles.count) ZIP • \(vm.completedCount) completed")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -65,9 +65,9 @@ struct ContentView: View {
                         Image(systemName: "tray.and.arrow.down.fill")
                             .font(.system(size: 40))
                             .foregroundColor(.secondary)
-                        Text("ZIP files yahan drag karke chhodo")
+                        Text("Drag and drop ZIP files here")
                             .font(.headline)
-                        Text("Ek saath bahut saari ZIP, ya pura folder bhi drag kar sakte ho.\nYa upar wala \"1. ZIP Files Chuno\" button dabao.")
+                        Text("Drop many ZIP files at once, or drop a whole folder.\nYou can also use the \"1. Select ZIP Files\" button above.")
                             .font(.caption)
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
@@ -95,7 +95,7 @@ struct ContentView: View {
 
             // Step 2
             VStack(alignment: .leading, spacing: 6) {
-                Text("2. Output Folder — extract ki hui files yahan jayengi")
+                Text("2. Output Folder — extracted files will be saved here")
                     .font(.headline)
                 HStack(spacing: 8) {
                     Image(systemName: "folder.fill")
@@ -105,13 +105,13 @@ struct ContentView: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                     Spacer()
-                    Button("Badlo…") {
+                    Button("Change…") {
                         if let folder = FolderPicker.selectFolder() {
                             vm.outputFolder = folder
                         }
                     }
                     .disabled(vm.isExtracting)
-                    Button("Folder Kholo") {
+                    Button("Open Folder") {
                         try? FileManager.default.createDirectory(
                             at: vm.outputFolder,
                             withIntermediateDirectories: true
@@ -140,7 +140,7 @@ struct ContentView: View {
 
             // Step 3
             HStack {
-                Button(vm.isExtracting ? "Extract ho raha hai…" : "3. Extract Karo") {
+                Button(vm.isExtracting ? "Extracting…" : "3. Extract") {
                     vm.startExtraction()
                 }
                 .controlSize(.large)
@@ -148,14 +148,14 @@ struct ContentView: View {
                 .disabled(vm.zipFiles.isEmpty || vm.isExtracting)
 
                 if vm.isExtracting {
-                    Button("Roko") { vm.cancelExtraction() }
+                    Button("Stop") { vm.cancelExtraction() }
                         .controlSize(.large)
                         .keyboardShortcut(.cancelAction)
                 }
 
                 Spacer()
 
-                Text("Enter dabane se bhi extract shuru ho jayega")
+                Text("Pressing Enter also starts extraction")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -163,7 +163,7 @@ struct ContentView: View {
         .padding(20)
         .frame(minWidth: 720, idealWidth: 780, minHeight: 640, idealHeight: 740)
         .onOpenURL { url in
-            // Finder me ZIP par right-click → Open With → ZIPGuru
+            // Finder: right-click a ZIP file → Open With → ZIPGuru
             vm.addFiles([url])
         }
     }
