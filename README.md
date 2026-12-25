@@ -1,55 +1,84 @@
 # ZIPGuru
 
-Ek simple macOS app jo bahut saari ZIP files ek saath, aaram se extract karta hai.
-A simple macOS app to extract many ZIP files at once, easily.
+[![Build ZIPGuru Universal DMG](https://github.com/hackingoftheworld/ZIPGuru/actions/workflows/build.yml/badge.svg)](https://github.com/hackingoftheworld/ZIPGuru/actions/workflows/build.yml)
 
-**Universal Binary — Intel (x86_64) + Apple Silicon (arm64)**
-**macOS 11 Big Sur se latest macOS tak**
+A fast, simple macOS app to extract many ZIP files at once — built as a
+**Universal Binary for Intel and Apple Silicon**, running on
+**macOS 11 Big Sur through the latest macOS**.
 
-![ZIPGuru icon](ZIPGuru/Assets.xcassets/AppIcon.appiconset/icon_256.png)
+## Main Features
 
-## Features
+### Batch extraction
+- Extract **many ZIP files in one queue** — add them all, press Extract once
+- **Drag and drop** ZIP files or a whole folder straight into the window
+- Pick files or a folder with the file picker; a folder's ZIPs are added automatically
+- Open any ZIP from Finder with **right-click → Open With → ZIPGuru**
+- **Live progress** for every file: percentage, current file name, and overall progress
+- **Cancel** button to stop a running extraction safely
 
-- ZIP files drag & drop karo — ek saath bahut saari, ya pura folder
-- Finder me ZIP par right-click → Open With → ZIPGuru
-- Default output folder `Downloads/ZIPGuru-Output` — kuch chunna nahi padta
-- Har ZIP ki live progress, % aur chal rahi file ka naam
-- Merge mode: sab files ek folder me, ya har ZIP ka alag folder
-- Duplicate naam par auto-rename — `photo.jpg` hai to `photo (1).jpg` banegi
-- Extract ke baad ZIP ko Trash me bhejne ka option (sirf safal extract par)
-- Beech me rokne ke liye Roko / Cancel button
-- Background extraction — badi ZIP par bhi app hang nahi hota
-- Safety: ZIP ke andar ke `../` wale raste output folder se bahar file nahi likh sakte
+### Smart output options
+- Default output folder `Downloads/ZIPGuru-Output` — nothing to configure
+- **Merge mode**: extract everything into one folder, or give each ZIP its own folder
+- **Duplicate protection**: `photo.jpg` already exists? The new one becomes
+  `photo (1).jpg`, so nothing is overwritten by accident
+- Optional **move ZIP to Trash** after a successful extraction
+- One-click **Open Output Folder** when the job is done
+- Clear status messages and the exact reason if a file fails
+
+### Performance and safety
+- Extraction runs in the **background**, so the app never freezes on large archives
+- **Path-traversal protection**: entries like `../` inside a ZIP cannot write
+  files outside your chosen output folder
+- macOS junk files (`__MACOSX`, `.DS_Store`, `._*`) are skipped automatically
+- Symlinks inside archives are not created, for safety
+- App Sandbox enabled — access only to Downloads and files you select
+
+### Compatibility
+- **Universal Binary**: Intel (x86_64) + Apple Silicon (arm64) in a single app
+- **macOS 11 Big Sur or newer**, up to the latest macOS
+- Small download: the DMG is about 1.2 MB
 
 ## Install
 
-### Sabse aasan — DMG download karo
-GitHub repo ke **Actions** tab se latest build ka `ZIPGuru-Universal.dmg`
-artifact download karo, ya **Releases** se DMG lo. DMG khol kar ZIPGuru ko
-Applications folder par drag kar do.
+1. Download `ZIPGuru-Universal.dmg` from the
+   [Actions tab](https://github.com/hackingoftheworld/ZIPGuru/actions)
+   (latest successful run → Artifacts) or from Releases.
+2. Open the DMG and drag **ZIPGuru** into **Applications**.
+3. First launch: if macOS blocks the app (it is not App Store signed),
+   right-click ZIPGuru and choose **Open**, or use
+   System Settings → Privacy & Security → **Open Anyway**.
+   After that it opens normally every time.
 
-Pehli baar kholne par Mac rok sakta hai (ye App Store signed app nahi hai):
-ZIPGuru par **right-click → Open** dabao, ya System Settings →
-Privacy & Security → **Open Anyway**. Uske baad hamesha aaram se khulega.
+## How to Use
 
-### Khud build karo
-Xcode laga ho to `Build-ZIPGuru.command` par double-click karo.
-(GitHub se clone kiya hai aur double-click na chale to pehle Terminal me
-`chmod +x Build-ZIPGuru.command` chala lo.)
-Universal app + DMG ban kar khud khul jayega.
+1. Drag ZIP files into the window, or click the select-files button.
+2. Check the output folder (default: `Downloads/ZIPGuru-Output`).
+3. Click Extract — or just press Enter.
+4. Open the output folder to see your extracted files.
 
-Ya Xcode me `ZIPGuru.xcodeproj` khol kar Run dabao.
+## Build from Source
 
-## Requirements
+Requirements: Xcode 16 or newer (build only; not needed to run the app).
 
-- macOS 11 Big Sur ya usse naya
-- Intel ya Apple Silicon — dono chalega
-- Build karne ke liye Xcode 16+ (sirf build ke liye, chalane ke liye nahi)
+- Double-click `Build-ZIPGuru.command` — it builds the universal app,
+  verifies both architectures, and creates `dist/ZIPGuru-Universal.dmg`.
+  If you cloned from GitHub and double-click does not run it, first run
+  `chmod +x Build-ZIPGuru.command` in Terminal.
+- Or open `ZIPGuru.xcodeproj` in Xcode and press Run.
+- Every push to `main` also builds the DMG automatically with GitHub Actions.
+  Pushing a tag such as `v1.1.0` attaches the DMG to a GitHub Release.
 
-macOS 10.15 Catalina ya usse purane par nahi chalega — aaj ka Xcode
-macOS 11 se neeche ka app banata hi nahi.
+App icon PNGs are generated by `Scripts/generate_icon.py`
+(Python standard library only), so no binary images are stored in the repo.
 
-## Tech
+## Tech Stack
 
-SwiftUI + [ZIPFoundation](https://github.com/weichsel/ZIPFoundation),
-App Sandbox ke saath (sirf Downloads + user-chuni files ka access).
+- Swift + SwiftUI, MVVM architecture (`Models`, `ViewModels`, `Services`, `Views`)
+- [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) for archive extraction
+- GitHub Actions on a macOS runner for the universal build and DMG packaging
+
+## Note on Older macOS
+
+macOS 10.15 Catalina and older are not supported. Current Xcode cannot build
+apps targeting anything older than macOS 11, so Big Sur (2020) is the floor —
+every Intel Mac from that era and every Apple Silicon Mac is covered.
