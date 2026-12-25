@@ -8,15 +8,15 @@ enum ZipExtractorError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .cannotOpen:
-            return "ZIP file khul nahi payi. File kharab ho sakti hai ya password wali ZIP hai."
+            return "Could not open this ZIP file. It may be corrupted or password-protected."
         case .emptyArchive:
-            return "Is ZIP ke andar koi file nahi mili."
+            return "No files were found inside this ZIP archive."
         }
     }
 }
 
-/// Asli extraction ka kaam. Yeh hamesha background thread par chalta hai,
-/// isliye badi ZIP par bhi app hang nahi hota aur progress dikhta rehta hai.
+/// Core extraction engine. Always runs on a background thread,
+/// so the app stays responsive with large archives and progress keeps updating.
 enum ZipExtractor {
 
     static func extract(
@@ -33,7 +33,7 @@ enum ZipExtractor {
             throw ZipExtractorError.cannotOpen
         }
 
-        // macOS ki faltu files (__MACOSX, .DS_Store, ._ wali) skip karo
+        // Skip macOS metadata files (__MACOSX, .DS_Store, ._*).
         let entries = archive.filter { entry in
             let path = entry.path
             if path.hasPrefix("__MACOSX/") { return false }
@@ -54,8 +54,8 @@ enum ZipExtractor {
                 progress(Double(index + 1) / Double(total), entry.path)
             }
 
-            // Safety: ZIP ke andar "../" wala rasta output folder se bahar
-            // file na likh de, isliye aisi entry skip kar do.
+            // Safety: a "../" path inside the ZIP must never write
+            // outside the output folder, so such entries are skipped.
             let outputURL = destinationURL
                 .appendingPathComponent(entry.path)
                 .standardizedFileURL
@@ -69,7 +69,7 @@ enum ZipExtractor {
                 try fileManager.createDirectory(at: outputURL, withIntermediateDirectories: true)
                 continue
             case .symlink:
-                // Safety ke liye symlink nahi banate
+                // Symlinks are not created, for safety.
                 continue
             case .file:
                 break
@@ -95,7 +95,7 @@ enum ZipExtractor {
         progress(1.0, "")
     }
 
-    /// "photo.jpg" pehle se hai to "photo (1).jpg", phir "photo (2).jpg"…
+    /// If "photo.jpg" exists, returns "photo (1).jpg", then "photo (2).jpg", and so on.
     private static func uniqueURL(for url: URL, fileManager: FileManager) -> URL {
         let folder = url.deletingLastPathComponent()
         let ext = url.pathExtension
