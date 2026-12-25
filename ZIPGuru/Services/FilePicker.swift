@@ -3,12 +3,12 @@ import UniformTypeIdentifiers
 
 enum FilePicker {
 
-    /// ZIP files ya pura folder chun sakte ho.
-    /// Folder chuna to uske andar ki saari ZIP files list me aa jayengi.
+    /// Lets the user select ZIP files or an entire folder.
+    /// If a folder is selected, every ZIP inside it is added to the list.
     static func selectZipFiles() -> [URL] {
         let panel = NSOpenPanel()
-        panel.title = "ZIP files ya folder chuno"
-        panel.prompt = "Add Karo"
+        panel.title = "Select ZIP files or a folder"
+        panel.prompt = "Add"
         panel.allowsMultipleSelection = true
         panel.canChooseFiles = true
         panel.canChooseDirectories = true
@@ -18,7 +18,7 @@ enum FilePicker {
         return expand(panel.urls)
     }
 
-    /// Folder ke andar ki ZIP files nikaal kar flat list banao.
+    /// Expands folders into a flat list of the ZIP files inside them.
     static func expand(_ urls: [URL]) -> [URL] {
         var result: [URL] = []
         let fileManager = FileManager.default
