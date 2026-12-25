@@ -1,0 +1,14 @@
+# Build output
+build/
+dist/
+staging/
+DerivedData/
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# macOS
+.DS_Store
