@@ -1,35 +1,36 @@
 #!/bin/bash
-# ZIPGuru Universal build — Intel (x86_64) + Apple Silicon (arm64), macOS 11 Big Sur se latest tak.
-# Is file par double-click karo. Aakhir me DMG banega, use khol kar
-# ZIPGuru ko Applications folder par drag kar do. Bas, install ho gaya.
+# ZIPGuru universal build — Intel (x86_64) + Apple Silicon (arm64),
+# macOS 11 Big Sur through the latest macOS.
+# Double-click this file. It produces a DMG; open it and drag
+# ZIPGuru into the Applications folder to install.
 
 cd "$(dirname "$0")" || exit 1
 clear
 echo "=================================================="
-echo "  ZIPGuru ban raha hai (Intel + Apple Silicon)"
-echo "  macOS 11 Big Sur se latest macOS tak chalega"
+echo "  Building ZIPGuru (Intel + Apple Silicon)"
+echo "  Runs on macOS 11 Big Sur or newer"
 echo "=================================================="
 echo
 
 if ! xcodebuild -version >/dev/null 2>&1; then
-    echo "Xcode nahi mila."
-    echo "Pehle App Store se Xcode (free) install karo, ek baar khol kar"
-    echo "uski shartein maan lo, phir is file par dobara double-click karo."
-    echo "Xcode sirf ek baar app banane ke liye chahiye."
-    echo "DMG ban jane ke baad dusre Mac par bina Xcode install hoga."
+    echo "Xcode was not found."
+    echo "Install Xcode (free) from the App Store, open it once and"
+    echo "accept its terms, then double-click this file again."
+    echo "Xcode is only needed once, to build the app."
+    echo "After the DMG is created, other Macs can install without Xcode."
     open "https://apps.apple.com/app/xcode/id497799835"
     echo
-    read -r -p "Band karne ke liye Enter dabao..."
+    read -r -p "Press Enter to close..."
     exit 1
 fi
 
 if [ ! -f "ZIPGuru/Assets.xcassets/AppIcon.appiconset/icon_1024.png" ]; then
-    echo "App icon bana raha hu..."
+    echo "Generating app icon..."
     python3 Scripts/generate_icon.py >/dev/null
 fi
 
-echo "Build shuru... pehli baar internet lagega (ZIPFoundation download hoga)."
-echo "2-5 minute lag sakte hain, Terminal band mat karna."
+echo "Build started. The first build needs internet (to download ZIPFoundation)."
+echo "It may take 2-5 minutes. Please do not close Terminal."
 echo
 
 if ! xcodebuild \
@@ -45,22 +46,22 @@ if ! xcodebuild \
     DEVELOPMENT_TEAM="" \
     build; then
     echo
-    echo "Build fail ho gaya. Upar laal wala error Muse ko screenshot bhej do,"
-    echo "wahi dekh kar theek kar dunga."
+    echo "Build failed. Please send a screenshot of the error above"
+    echo "so it can be fixed."
     echo
-    read -r -p "Band karne ke liye Enter dabao..."
+    read -r -p "Press Enter to close..."
     exit 1
 fi
 
 APP="build/Build/Products/Release/ZIPGuru.app"
 
 echo
-echo "App ban gaya. Uske andar ye chips hain:"
+echo "App built. Architectures inside it:"
 lipo -archs "$APP/Contents/MacOS/ZIPGuru"
-echo "(arm64 = Apple Silicon, x86_64 = Intel — dono hone chahiye)"
+echo "(arm64 = Apple Silicon, x86_64 = Intel — both must be present)"
 echo
 
-echo "DMG bana raha hu..."
+echo "Creating DMG..."
 rm -rf dist staging
 mkdir -p dist staging
 cp -R "$APP" staging/
@@ -71,14 +72,14 @@ rm -rf staging
 
 echo
 echo "=================================================="
-echo "  HO GAYA!"
-echo "  DMG khul raha hai — ZIPGuru ko Applications"
-echo "  folder par drag kar do, install ho jayega."
-echo "  DMG yahan bhi rakha hai: dist/ZIPGuru-Universal.dmg"
-echo "  Ye DMG kisi bhi Intel ya Apple Silicon Mac"
-echo "  (macOS 11 ya usse naya) par install ho jayega."
+echo "  DONE!"
+echo "  The DMG is opening — drag ZIPGuru into the"
+echo "  Applications folder to install it."
+echo "  The DMG is also saved at: dist/ZIPGuru-Universal.dmg"
+echo "  It installs on any Intel or Apple Silicon Mac"
+echo "  running macOS 11 or newer."
 echo "=================================================="
 echo
 
 open "dist/ZIPGuru-Universal.dmg"
-read -r -p "Band karne ke liye Enter dabao..."
+read -r -p "Press Enter to close..."
