@@ -1,7 +1,7 @@
 import Foundation
 import Combine
 
-/// Background extraction ko rokne ke liye thread-safe flag.
+/// Thread-safe flag used to cancel background extraction.
 final class CancelFlag: @unchecked Sendable {
     private let lock = NSLock()
     private var value = false
@@ -24,7 +24,7 @@ final class MainViewModel: ObservableObject {
 
     @Published var zipFiles: [ZipFile] = []
 
-    /// Default output: Downloads/ZIPGuru-Output — kuch chunna hi nahi padta.
+    /// Default output: Downloads/ZIPGuru-Output — no setup required.
     @Published var outputFolder: URL = MainViewModel.defaultOutputFolder()
 
     @Published var mergeFiles = true
@@ -66,10 +66,10 @@ final class MainViewModel: ObservableObject {
 
         if newFiles.isEmpty {
             statusMessage = expanded.isEmpty
-                ? "Koi ZIP file nahi mili. Sirf .zip files chalengi."
-                : "Ye ZIP pehle se list me hai."
+                ? "No ZIP files found. Only .zip files are supported."
+                : "This ZIP is already in the list."
         } else {
-            statusMessage = "\(zipFiles.count) ZIP taiyaar hai. Ab Extract dabao."
+            statusMessage = "\(zipFiles.count) ZIP file(s) ready. Press Extract to begin."
         }
     }
 
@@ -95,15 +95,15 @@ final class MainViewModel: ObservableObject {
                 withIntermediateDirectories: true
             )
         } catch {
-            statusMessage = "Output folder ban nahi paya: \(error.localizedDescription)"
+            statusMessage = "Could not create the output folder: \(error.localizedDescription)"
             return
         }
 
         isExtracting = true
         cancelFlag = CancelFlag()
-        statusMessage = "Extract shuru ho gaya…"
+        statusMessage = "Extraction started…"
 
-        // Dobara extract karne par purani progress saaf karo
+        // Reset previous progress before a new run
         for index in zipFiles.indices {
             zipFiles[index].status = .waiting
             zipFiles[index].progress = 0
@@ -118,7 +118,7 @@ final class MainViewModel: ObservableObject {
 
     func cancelExtraction() {
         cancelFlag.cancel()
-        statusMessage = "Rok rahe hain… chal rahi file khatam hote hi ruk jayega."
+        statusMessage = "Stopping… extraction will halt after the current file."
     }
 
     private func runExtraction() async {
@@ -136,8 +136,8 @@ final class MainViewModel: ObservableObject {
 
             update(id: file.id) { $0.status = .extracting }
 
-            // Merge ON: sab ek hi folder me.
-            // Merge OFF: har ZIP ka apna folder (ZIP ke naam wala).
+            // Merge ON: everything goes into one folder.
+            // Merge OFF: each ZIP gets its own folder, named after the ZIP file.
             let destination = merge
                 ? output
                 : output.appendingPathComponent(
@@ -169,7 +169,7 @@ final class MainViewModel: ObservableObject {
                 }
 
                 if deleteAfter {
-                    // Seedha delete nahi, Trash me bhejo — galti ho to wapas mil jaye
+                    // Move to Trash instead of deleting, so it can be restored
                     try? FileManager.default.trashItem(at: file.url, resultingItemURL: nil)
                 }
             } catch is CancellationError {
@@ -189,11 +189,11 @@ final class MainViewModel: ObservableObject {
         isExtracting = false
 
         if flag.isCancelled {
-            statusMessage = "Rok diya. \(completedCount) ZIP ho gaya tha."
+            statusMessage = "Stopped. \(completedCount) ZIP file(s) completed."
         } else if failedCount > 0 {
-            statusMessage = "\(completedCount) ZIP ho gaya, \(failedCount) fail. Neeche laal wale me wajah likhi hai."
+            statusMessage = "\(completedCount) completed, \(failedCount) failed. The reason is shown in red below."
         } else {
-            statusMessage = "Sab ho gaya! \(completedCount) ZIP extract ho gaya. Output folder khol kar dekh lo."
+            statusMessage = "All done! \(completedCount) ZIP file(s) extracted. Open the output folder to view them."
         }
     }
 
@@ -206,7 +206,7 @@ final class MainViewModel: ObservableObject {
 
     private func updateProgress(id: UUID, progress: Double, current: String) {
         update(id: id) { file in
-            // Har chhoti file par screen refresh na ho, sirf % badle tab
+            // Refresh the UI only when the percentage changes
             if abs(progress - file.progress) >= 0.01 || progress >= 1 {
                 file.progress = progress
             }
