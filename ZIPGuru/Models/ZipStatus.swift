@@ -10,10 +10,10 @@ enum ZipStatus {
     var label: String {
         switch self {
         case .waiting: return "Waiting"
-        case .extracting: return "Extract ho raha hai…"
-        case .completed: return "Ho gaya"
-        case .failed: return "Fail ho gaya"
-        case .cancelled: return "Rok diya"
+        case .extracting: return "Extracting…"
+        case .completed: return "Completed"
+        case .failed: return "Failed"
+        case .cancelled: return "Cancelled"
         }
     }
 }
