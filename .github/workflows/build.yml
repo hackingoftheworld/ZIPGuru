@@ -1,0 +1,75 @@
+name: Build ZIPGuru Universal DMG
+
+# Runs on every push to main and manually (Actions tab > Run workflow).
+# Pushing a tag like v1.1.0 also attaches the DMG to a GitHub Release.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Select the newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
+          xcodebuild -version
+
+      - name: Generate app icon (no binary PNGs in the repo)
+        run: python3 Scripts/generate_icon.py
+
+      - name: Build universal app (Intel + Apple Silicon, macOS 11+)
+        run: |
+          xcodebuild \
+            -project ZIPGuru.xcodeproj \
+            -scheme ZIPGuru \
+            -configuration Release \
+            -derivedDataPath build \
+            -destination "generic/platform=macOS" \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="-" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Verify both architectures are present
+        run: |
+          ARCHS=$(lipo -archs build/Build/Products/Release/ZIPGuru.app/Contents/MacOS/ZIPGuru)
+          echo "Architectures: $ARCHS"
+          echo "$ARCHS" | grep -q arm64
+          echo "$ARCHS" | grep -q x86_64
+          echo "Universal binary confirmed: Intel + Apple Silicon"
+
+      - name: Create DMG
+        run: |
+          mkdir -p dist staging
+          cp -R build/Build/Products/Release/ZIPGuru.app staging/
+          ln -s /Applications staging/Applications
+          hdiutil create -volname "ZIPGuru" -srcfolder staging -ov -format UDZO \
+            dist/ZIPGuru-Universal.dmg
+          ls -lh dist/
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZIPGuru-Universal-DMG
+          path: dist/ZIPGuru-Universal.dmg
+
+      - name: Create release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/ZIPGuru-Universal.dmg \
+            --title "ZIPGuru $GITHUB_REF_NAME" \
+            --notes "Universal DMG for Intel and Apple Silicon Macs, macOS 11 Big Sur or newer. Open the DMG and drag ZIPGuru into Applications. If macOS blocks the first launch, right-click the app and choose Open."
