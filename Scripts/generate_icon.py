@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""ZIPGuru app icon ke saare PNG sizes banata hai.
+"""Generates every PNG size of the ZIPGuru app icon.
 
-Sirf Python standard library use hoti hai — koi pip install nahi chahiye.
-Repo me binary PNG commit karne ki jagah ye script hai; build se pehle
-GitHub Actions aur Build-ZIPGuru.command ise chala dete hain.
+Uses only the Python standard library — no pip install required.
+Instead of committing binary PNGs, the repo keeps this script;
+GitHub Actions and Build-ZIPGuru.command run it before building.
 
 Usage: python3 Scripts/generate_icon.py
 """
@@ -22,7 +22,7 @@ BOTTOM = (2, 132, 199)    # blue
 WHITE = (255, 255, 255)
 ORANGE = (249, 115, 22)
 
-# Zipper ke daant (unit coordinates, 0..1)
+# Zipper teeth (unit coordinates, 0..1)
 TEETH = []
 _y = 0.402
 _i = 0
@@ -42,25 +42,25 @@ def in_rounded_rect(u, v, x0, y0, x1, y1, radius):
 
 
 def pixel(u, v):
-    """Ek pixel ka RGBA rang, unit coordinates (0..1) par."""
-    # Background: gol kone wala gradient dabba
+    """RGBA colour of one pixel, in unit coordinates (0..1)."""
+    # Background: rounded-corner gradient tile
     if not in_rounded_rect(u, v, 0.0625, 0.0625, 0.9375, 0.9375, 0.195):
         return (0, 0, 0, 0)
     color = tuple(int(TOP[i] + (BOTTOM[i] - TOP[i]) * v) for i in range(3))
 
-    # Archive box ki safed outline
+    # White archive-box outline
     in_outer = in_rounded_rect(u, v, 0.266, 0.227, 0.734, 0.773, 0.055)
     in_inner = in_rounded_rect(u, v, 0.309, 0.270, 0.691, 0.730, 0.030)
     if in_outer and not in_inner:
         color = WHITE
-    # Box ka dhakkan (lid line)
+    # Box lid line
     elif 0.266 <= u <= 0.734 and 0.346 <= v <= 0.381:
         color = WHITE
-    # Zipper ke daant
+    # Zipper teeth
     elif any(x0 <= u <= x1 and y0 <= v <= y1 for x0, y0, x1, y1 in TEETH):
         color = WHITE
 
-    # Narangi zipper pull
+    # Orange zipper pull
     dist2 = (u - 0.5) ** 2 + (v - 0.668) ** 2
     if dist2 <= 0.051 ** 2:
         color = WHITE if dist2 <= 0.0195 ** 2 else ORANGE
@@ -80,7 +80,7 @@ def render(size):
 
 
 def downscale(rows, size):
-    """2x2 average karke aadha size banao (smooth kinare ke liye)."""
+    """Halve the size with a 2x2 average, for smooth edges."""
     half = size // 2
     out = []
     for y in range(half):
