@@ -9,8 +9,8 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 10) {
             Toggle(isOn: $mergeFiles) {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Merge — sab ZIP ki files ek hi folder me nikalo")
-                    Text("Band karoge to har ZIP ka alag folder banega, ZIP ke naam wala.")
+                    Text("Merge — extract all ZIP files into one folder")
+                    Text("Turn this off to give each ZIP its own folder, named after the ZIP file.")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -18,8 +18,8 @@ struct SettingsView: View {
 
             Toggle(isOn: $renameDuplicates) {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Duplicate naam ho to naya naam do")
-                    Text("Jaise photo.jpg pehle se hai to photo (1).jpg banegi. Band karoge to purani file par nayi likh jayegi.")
+                    Text("Rename duplicate files")
+                    Text("For example, if photo.jpg already exists, the new file becomes photo (1).jpg. Turn this off to overwrite existing files.")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -27,8 +27,8 @@ struct SettingsView: View {
 
             Toggle(isOn: $deleteZipAfterExtract) {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Extract ke baad ZIP file Trash me bhej do")
-                    Text("Sirf safal extract ke baad. Trash se wapas bhi la sakte ho.")
+                    Text("Move ZIP to Trash after extraction")
+                    Text("Only after a successful extraction. You can restore it from the Trash.")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
