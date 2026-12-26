@@ -99,7 +99,8 @@ h1 .g{color:var(--blue)} h1 .a{color:#e07b00}
 .di-term{background:#1c1c1e;color:#30d158;font-family:var(--mono);border:1px solid #3a3a3c}
 .di-apps{background:rgba(240,240,245,.92);color:#444;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;padding:7px;overflow:hidden}
 .di-apps i{background:#8a8f98;border-radius:2px;display:block}
-.di-zg{background:linear-gradient(145deg,#0a84ff,#0058b8);color:#fff;font-family:var(--mono);border:1px solid rgba(0,0,0,.08)}
+.di-zg{background:#fff;border:1px solid rgba(0,0,0,.08)}
+.zg-logo-img{width:100%;height:100%;display:block;border-radius:24%}
 .di-trash{background:linear-gradient(180deg,#e8edf2,#aeb8c2);color:#5b6672}
 .mac-window{position:absolute;background:rgba(246,247,249,.97);color:#1c1e21;border-radius:12px;box-shadow:0 24px 56px rgba(0,0,0,.22);overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
 .win-bar{display:flex;align-items:center;gap:7px;padding:8px 12px;background:linear-gradient(180deg,#f2f3f5,#e3e5e9);border-bottom:1px solid #d4d7dc}
@@ -313,7 +314,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
               <div class="app-tile"><div class="tile-icon di-music">♪</div>Music</div>
               <div class="app-tile"><div class="tile-icon" style="background:#fff7cc;color:#8a6d00">☰</div>Notes</div>
               <div class="app-tile" id="tileTerminal"><div class="tile-icon di-term">&gt;_</div>Terminal</div>
-              <div class="app-tile tile-zg" id="tileZipguru"><div class="tile-icon di-zg">&gt;_<span class="new-badge">NEW</span></div>ZIPGuru</div>
+              <div class="app-tile tile-zg" id="tileZipguru"><div class="tile-icon di-zg"><img class="zg-logo-img" src="logo.svg" alt="ZIPGuru logo"><span class="new-badge">NEW</span></div>ZIPGuru</div>
             </div>
           </div>
 
@@ -324,7 +325,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
 
           <div class="mac-window app-window" id="appWindow" aria-hidden="true">
             <div class="win-bar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="win-title">ZIPGuru</span></div>
-            <div class="app-head"><span class="mark">&gt;_</span><b>ZIPGuru</b><span>Version 0.1.2 • 26 December 2026</span></div>
+            <div class="app-head"><img class="mark" src="logo.svg" alt="ZIPGuru logo" style="object-fit:cover"><b>ZIPGuru</b><span>Version 0.1.2 • 26 December 2026</span></div>
             <div class="app-tabs">
               <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
               <span class="app-tab active" id="tabExtract">Extract ZIP</span>
@@ -374,7 +375,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
             <span class="dock-icon di-music">♪</span>
             <span class="dock-icon di-term" id="dockTerminal">&gt;_</span>
             <span class="dock-icon di-apps" id="dockApps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="dock-icon di-zg" id="dockZipguru" style="display:none">&gt;_</span>
+            <span class="dock-icon di-zg" id="dockZipguru" style="display:none"><img class="zg-logo-img" src="logo.svg" alt="ZIPGuru logo"></span>
             <span class="dock-icon di-trash">♻</span>
           </div>
 

@@ -1,5 +1,7 @@
 # ZIPGuru
 
+<p align="center"><img src="docs/logo.svg" alt="ZIPGuru logo" width="128" height="128"></p>
+
 [![Build ZIPGuru Universal DMG](https://github.com/hackingoftheworld/ZIPGuru/actions/workflows/build.yml/badge.svg)](https://github.com/hackingoftheworld/ZIPGuru/actions/workflows/build.yml)
 
 A fast, simple macOS app to extract many ZIP files at once — built as a
