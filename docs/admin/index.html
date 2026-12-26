@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZIPGuru Admin — Activation Panel</title>
+<style>
+  :root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--border:#d2d2d7;
+    --blue:#0071e3;--green:#248a3d;--orange:#b25000;--red:#d70015;--purple:#6e3ec9}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  header{position:sticky;top:0;background:rgba(251,251,253,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;z-index:5}
+  header h1{font-size:19px;margin:0} header .sub{color:var(--muted);font-size:13px}
+  .spacer{flex:1} main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .stat .n{font-size:32px;font-weight:700} .stat .l{color:var(--muted);font-size:13px;margin-top:2px}
+  button{font:inherit;font-size:13px;border:1px solid var(--border);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+  button:hover{background:#f0f0f2} button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.danger{color:var(--red)} button:disabled{opacity:.45;cursor:default}
+  input,select,textarea{font:inherit;font-size:14px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:#fff;color:var(--text)}
+  label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--border);white-space:nowrap}
+  td{padding:10px 8px;border-bottom:1px solid #ececf0;vertical-align:top}
+  .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+  .b-active{background:#e3f4e7;color:var(--green)} .b-pending{background:#fff1de;color:var(--orange)}
+  .b-blocked{background:#ffe3e3;color:var(--red)} .b-expired{background:#ececf0;color:var(--muted)}
+  .b-demo{background:#efe7fb;color:var(--purple)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+  .muted{color:var(--muted);font-size:13px} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+  .warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .note{background:#eef5ff;border:1px solid #bcd6f7;border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .hidden{display:none!important}
+  #loginWrap{max-width:420px;margin:8vh auto;padding:0 20px}
+  .otp{display:flex;gap:8px} .otp input{width:46px;height:54px;text-align:center;font-size:22px}
+  dialog{border:1px solid var(--border);border-radius:16px;padding:24px;max-width:560px;width:calc(100% - 40px)}
+  dialog::backdrop{background:rgba(0,0,0,.35)}
+  textarea{width:100%} .full{width:100%}
+  @media(max-width:760px){table{font-size:12.5px} th:nth-child(6),td:nth-child(6){display:none}}
+</style>
+</head>
+<body>
+
+<div id="loginWrap">
+  <div class="card">
+    <h1 style="margin-top:0">ZIPGuru Admin</h1>
+    <p class="muted">Activation management panel. Admin access only.</p>
+    <div class="warn"><strong>Demo login:</strong> live OTP email starts after the Supabase backend is connected (see DEPLOY.md). Until then, any 6-digit code works for the admin Gmail only.</div>
+    <label>Admin Gmail</label>
+    <input id="loginEmail" class="full" value="maheshaloriya1997@gmail.com" autocomplete="username">
+    <div style="margin-top:14px"><button class="primary" id="sendOtpBtn">Send OTP</button></div>
+    <div id="otpArea" class="hidden">
+      <label>Enter 6-digit OTP</label>
+      <div class="otp" id="otpBoxes">
+        <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+        <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+      </div>
+      <div style="margin-top:14px" class="row">
+        <button class="primary" id="verifyOtpBtn">Verify &amp; Open Panel</button>
+        <span class="muted" id="otpMsg"></span>
+      </div>
+    </div>
+    <p class="muted" id="loginMsg"></p>
+  </div>
+</div>
+
+<div id="panel" class="hidden">
+<header>
+  <div><h1>ZIPGuru Admin — Activation Panel</h1>
+  <div class="sub">Serial registry &middot; Gmail &harr; serial &middot; auto key generation &middot; block / access control</div></div>
+  <div class="spacer"></div>
+  <span class="muted" id="sessionInfo"></span>
+  <button id="logoutBtn">Log Out</button>
+</header>
+<main>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="stTotal">0</div><div class="l">Total serials</div></div>
+    <div class="stat"><div class="n" id="stActive" style="color:var(--green)">0</div><div class="l">Active</div></div>
+    <div class="stat"><div class="n" id="stPending" style="color:var(--orange)">0</div><div class="l">Pending</div></div>
+    <div class="stat"><div class="n" id="stBlocked" style="color:var(--red)">0</div><div class="l">Blocked</div></div>
+    <div class="stat"><div class="n" id="stExpired" style="color:var(--muted)">0</div><div class="l">Expired</div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Private key for auto key generation</h3>
+    <div class="warn"><strong>Admin only:</strong> paste your Ed25519 private key (PKCS#8 PEM, from <span class="mono">licence-private-key.pem</span>) once per session. It is kept <strong>only in this page's memory</strong> — never saved to localStorage, never sent to any server. It is cleared on logout and session timeout. Never share this key with anyone.</div>
+    <label>Private key (PEM)</label>
+    <textarea id="privKey" rows="3" placeholder="-----BEGIN PRIVATE KEY-----" autocomplete="off" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="loadKeyBtn">Load Key Into Memory</button>
+      <button id="clearKeyBtn">Clear Key</button>
+      <span class="muted" id="keyStatus">No key loaded — Generate Key will show the offline command instead.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h3 style="margin:0">Serial Registry</h3><div class="spacer"></div>
+      <input id="search" placeholder="Search name, Gmail, serial, licence ID…" style="min-width:260px">
+      <select id="statusFilter">
+        <option value="">All statuses</option><option>Pending</option><option>Active</option>
+        <option>Blocked</option><option>Expired</option>
+      </select>
+      <button class="primary" id="addBtn">+ Add Registration</button>
+    </div>
+    <div style="overflow-x:auto;margin-top:12px">
+    <table>
+      <thead><tr>
+        <th>Buyer</th><th>Gmail</th><th>Serial Number</th><th>Licence ID</th>
+        <th>Status</th><th>Issued</th><th>Expiry</th><th>Actions</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+    <p class="muted" id="emptyMsg"></p>
+    <div class="note"><strong>Block meaning:</strong> blocking a serial stops future activation and support for that licence, and will stop live access once the app's online check is added. An already-activated offline app cannot be remotely switched off today — this is an honest technical limit, not a panel setting.</div>
+    <div class="row" style="margin-top:14px">
+      <button id="exportJsonBtn">Export JSON Backup</button>
+      <button id="exportCsvBtn">Export CSV</button>
+      <label style="margin:0">Import JSON <input type="file" id="importFile" accept=".json,application/json" style="border:none;padding:0"></label>
+      <div class="spacer"></div>
+      <button class="danger" id="resetBtn">Reset Demo Data</button>
+    </div>
+  </div>
+
+  <p class="muted">Records are stored in this browser (localStorage) until the Supabase backend is connected — see DEPLOY.md. Export a JSON backup regularly. The private key is never stored.</p>
+</main>
+</div>
+
+<dialog id="addDlg">
+  <h3 style="margin-top:0">Add Registration</h3>
+  <label>Buyer full name *</label><input id="fName" class="full">
+  <label>Gmail *</label><input id="fGmail" class="full" type="email">
+  <label>Phone / WhatsApp</label><input id="fPhone" class="full">
+  <label>Mac serial number *</label><input id="fSerial" class="full" style="text-transform:uppercase">
+  <p class="muted" id="addMsg"></p>
+  <div class="row" style="justify-content:flex-end">
+    <button id="addCancel">Cancel</button>
+    <button class="primary" id="addSave">Save as Pending</button>
+  </div>
+</dialog>
+
+<dialog id="keyDlg">
+  <h3 style="margin-top:0">Generate Licence Key</h3>
+  <p class="muted" id="keyFor"></p>
+  <label>Licence ID</label><input id="kLicenceId" class="full">
+  <label>Expiry (leave empty = lifetime)</label><input id="kExpiry" type="date" class="full">
+  <div id="keyResult" class="hidden">
+    <label>Licence key (send to buyer)</label>
+    <textarea id="kToken" rows="4" readonly class="mono"></textarea>
+    <label>Ready message for WhatsApp / email</label>
+    <textarea id="kMessage" rows="7" readonly></textarea>
+  </div>
+  <div id="keyFallback" class="hidden">
+    <div class="warn">Auto generation needs the private key loaded above (and a browser with Ed25519 WebCrypto — current Chrome/Edge/Safari). Or run this exact offline command on your Mac:</div>
+    <textarea id="kCommand" rows="3" readonly class="mono" style="margin-top:10px"></textarea>
+  </div>
+  <p class="muted" id="keyMsg"></p>
+  <div class="row" style="justify-content:flex-end">
+    <button id="keyClose">Close</button>
+    <button id="copyKeyBtn" class="hidden">Copy Key</button>
+    <button id="copyMsgBtn" class="hidden">Copy Message</button>
+    <button class="primary" id="genKeyBtn">Generate Key</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const ADMIN_GMAIL = "maheshaloriya1997@gmail.com";
+const LS_KEY = "zipguru-admin-registry-v2";
+const SESSION_KEY = "zipguru-admin-session";
+const SESSION_IDLE_MS = 30 * 60 * 1000;
+
+function seed() {
+  return [
+    {id:"admin-0001", name:"Mahesh Aloriya", gmail:"maheshaloriya1997@gmail.com", phone:"",
+     serial:"VPXTQXFQY4", licenceId:"ZG-ADMIN-0001", status:"Active",
+     issued:"2026-12-26", expires:"", demo:false},
+    {id:"demo-1", name:"DEMO Buyer One", gmail:"demo1@example.com", phone:"+91 90000 00001",
+     serial:"DEMOSERIAL01", licenceId:"", status:"Pending", issued:"", expires:"", demo:true},
+    {id:"demo-2", name:"DEMO Buyer Two", gmail:"demo2@example.com", phone:"",
+     serial:"DEMOSERIAL02", licenceId:"ZG-DEMO-0002", status:"Active",
+     issued:"2026-12-20", expires:"2027-12-20", demo:true},
+    {id:"demo-3", name:"DEMO Blocked Buyer", gmail:"demo3@example.com", phone:"",
+     serial:"DEMOSERIAL03", licenceId:"ZG-DEMO-0003", status:"Blocked",
+     issued:"2026-12-15", expires:"", demo:true}
+  ];
+}
+let rows = load();
+function load() {
+  try { const r = JSON.parse(localStorage.getItem(LS_KEY)); if (Array.isArray(r)) return r; } catch(e) {}
+  return seed();
+}
+function save() { localStorage.setItem(LS_KEY, JSON.stringify(rows)); }
+
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function today(){ return new Date().toISOString().slice(0,10); }
+function displayStatus(r){
+  if (r.status === "Active" && r.expires && r.expires < today()) return "Expired";
+  return r.status;
+}
+function nextLicenceId(){
+  const y = new Date().getFullYear(); let n = 1;
+  const used = new Set(rows.map(r => r.licenceId));
+  while (used.has("ZG-" + y + "-" + String(n).padStart(4,"0"))) n++;
+  return "ZG-" + y + "-" + String(n).padStart(4,"0");
+}
+async function copyText(t, el){
+  try { await navigator.clipboard.writeText(t); if (el) el.textContent = "Copied ✓"; }
+  catch(e){ if (el) el.textContent = "Copy failed — select and copy manually."; }
+}
+
+let idleTimer = null;
+function startSession(){
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify({email:ADMIN_GMAIL, at:Date.now()}));
+  $("loginWrap").classList.add("hidden"); $("panel").classList.remove("hidden");
+  $("sessionInfo").textContent = ADMIN_GMAIL;
+  armIdle(); render();
+}
+function endSession(msg){
+  sessionStorage.removeItem(SESSION_KEY);
+  clearPrivateKey();
+  $("panel").classList.add("hidden"); $("loginWrap").classList.remove("hidden");
+  if (msg) $("loginMsg").textContent = msg;
+}
+function armIdle(){
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => endSession("Session timed out after 30 minutes idle. Log in again."), SESSION_IDLE_MS);
+}
+["click","keydown"].forEach(ev => document.addEventListener(ev, () => {
+  if (!$("panel").classList.contains("hidden")) armIdle();
+}, true));
+
+$("sendOtpBtn").onclick = () => {
+  const email = $("loginEmail").value.trim().toLowerCase();
+  if (email !== ADMIN_GMAIL) { $("loginMsg").textContent = "Only the admin Gmail can access this panel."; return; }
+  $("otpArea").classList.remove("hidden");
+  $("otpMsg").textContent = "Demo mode: enter any 6 digits.";
+  $("loginMsg").textContent = "";
+  document.querySelector("#otpBoxes input").focus();
+};
+document.querySelectorAll("#otpBoxes input").forEach((inp, i, all) => {
+  inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g,""); if (inp.value && i < 5) all[i+1].focus(); });
+});
+$("verifyOtpBtn").onclick = () => {
+  const code = [...document.querySelectorAll("#otpBoxes input")].map(i => i.value).join("");
+  if (!/^\d{6}$/.test(code)) { $("otpMsg").textContent = "Enter the full 6-digit OTP."; return; }
+  startSession();
+};
+$("logoutBtn").onclick = () => endSession("Logged out. Private key cleared from memory.");
+
+try {
+  const s = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+  if (s && s.email === ADMIN_GMAIL && Date.now() - s.at < SESSION_IDLE_MS) startSession();
+} catch(e) {}
+
+let signingKey = null;
+function clearPrivateKey(){
+  signingKey = null; $("privKey").value = "";
+  $("keyStatus").textContent = "No key loaded — Generate Key will show the offline command instead.";
+}
+$("clearKeyBtn").onclick = clearPrivateKey;
+$("loadKeyBtn").onclick = async () => {
+  const pem = $("privKey").value.trim();
+  if (!pem) { $("keyStatus").textContent = "Paste the private key PEM first."; return; }
+  if (!crypto.subtle) { $("keyStatus").textContent = "WebCrypto unavailable in this browser — use the offline command."; return; }
+  try {
+    const der = pemToDer(pem);
+    signingKey = await crypto.subtle.importKey("pkcs8", der, {name:"Ed25519"}, false, ["sign"]);
+    $("privKey").value = "";
+    $("keyStatus").textContent = "Private key loaded in memory only. Generate Key is now automatic. Cleared on logout/timeout.";
+  } catch(e) {
+    signingKey = null;
+    $("keyStatus").textContent = "Could not load key: check it is the Ed25519 PKCS#8 PEM (licence-private-key.pem). Browser may also lack Ed25519 WebCrypto — offline command still works.";
+  }
+};
+function pemToDer(pem){
+  const b64 = pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const bin = atob(b64); const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return buf.buffer;
+}
+function b64url(bytes){
+  let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function generateToken(row, licenceId, expires){
+  const payload = {
+    expires: expires || null,
+    gmail: row.gmail.trim().toLowerCase(),
+    issued: today(),
+    licenceId: licenceId,
+    name: row.name,
+    product: "ZIPGuru Premium",
+    serial: row.serial.trim().toUpperCase()
+  };
+  const json = JSON.stringify(payload, Object.keys(payload).sort())
+    .replace(/[^\x00-\x7F]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4,"0"));
+  const bytes = new TextEncoder().encode(json);
+  const sig = new Uint8Array(await crypto.subtle.sign({name:"Ed25519"}, signingKey, bytes));
+  return "ZG-" + b64url(bytes) + "." + b64url(sig);
+}
+
+function render(){
+  const q = $("search").value.trim().toLowerCase();
+  const f = $("statusFilter").value;
+  const counts = {total:rows.length, Active:0, Pending:0, Blocked:0, Expired:0};
+  rows.forEach(r => counts[displayStatus(r)]++);
+  $("stTotal").textContent = counts.total; $("stActive").textContent = counts.Active;
+  $("stPending").textContent = counts.Pending; $("stBlocked").textContent = counts.Blocked;
+  $("stExpired").textContent = counts.Expired;
+  const visible = rows.filter(r => {
+    const st = displayStatus(r);
+    if (f && st !== f) return false;
+    if (!q) return true;
+    return [r.name, r.gmail, r.phone, r.serial, r.licenceId].join(" ").toLowerCase().includes(q);
+  });
+  $("rows").innerHTML = visible.map(r => {
+    const st = displayStatus(r);
+    return "<tr>" +
+      "<td><strong>" + esc(r.name) + "</strong>" + (r.demo ? ' <span class="badge b-demo">DEMO</span>' : "") +
+        (r.phone ? "<div class='muted'>" + esc(r.phone) + "</div>" : "") + "</td>" +
+      "<td>" + esc(r.gmail) + "</td>" +
+      "<td class='mono'>" + esc(r.serial) + "</td>" +
+      "<td class='mono'>" + esc(r.licenceId || "—") + "</td>" +
+      "<td><span class='badge b-" + st.toLowerCase() + "'>" + st + "</span></td>" +
+      "<td>" + esc(r.issued || "—") + "</td>" +
+      "<td>" + (r.licenceId ? esc(r.expires || "Lifetime") : "—") + "</td>" +
+      "<td><div class='actions'>" +
+        "<button data-act='key' data-id='" + r.id + "'>Generate Key</button>" +
+        (st === "Blocked"
+          ? "<button data-act='unblock' data-id='" + r.id + "'>Unblock</button>"
+          : "<button data-act='block' data-id='" + r.id + "' class='danger'>Block</button>") +
+        "<button data-act='copyserial' data-id='" + r.id + "'>Copy Serial</button>" +
+        "<button data-act='delete' data-id='" + r.id + "' class='danger'>Delete</button>" +
+      "</div></td></tr>";
+  }).join("");
+  $("emptyMsg").textContent = visible.length ? "" : "No records match. Add a registration or clear the search/filter.";
+}
+$("search").addEventListener("input", render);
+$("statusFilter").addEventListener("change", render);
+
+$("rows").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-act]"); if (!btn) return;
+  const row = rows.find(r => r.id === btn.dataset.id); if (!row) return;
+  const act = btn.dataset.act;
+  if (act === "copyserial") copyText(row.serial, btn);
+  if (act === "block") {
+    if (confirm("Block serial " + row.serial + " (" + row.gmail + ")?\n\nThis stops future activation/support for this licence. An already-activated offline app cannot be remotely switched off today.")) {
+      row.status = "Blocked"; save(); render();
+    }
+  }
+  if (act === "unblock") {
+    if (confirm("Unblock serial " + row.serial + " (" + row.gmail + ")?")) {
+      row.status = row.licenceId ? "Active" : "Pending"; save(); render();
+    }
+  }
+  if (act === "delete") {
+    if (confirm("Delete record for " + row.name + " (" + row.serial + ")? This cannot be undone. Export a backup first if unsure.")) {
+      rows = rows.filter(r => r.id !== row.id); save(); render();
+    }
+  }
+  if (act === "key") openKeyDialog(row);
+});
+
+$("addBtn").onclick = () => { $("addMsg").textContent = ""; $("addDlg").showModal(); };
+$("addCancel").onclick = () => $("addDlg").close();
+$("addSave").onclick = () => {
+  const name = $("fName").value.trim(), gmail = $("fGmail").value.trim().toLowerCase(),
+        phone = $("fPhone").value.trim(), serial = $("fSerial").value.trim().toUpperCase();
+  if (!name || !gmail || !serial) { $("addMsg").textContent = "Name, Gmail and serial are required."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(gmail)) { $("addMsg").textContent = "Gmail does not look valid."; return; }
+  if (rows.some(r => r.serial === serial && r.gmail === gmail)) {
+    $("addMsg").textContent = "This Gmail + serial is already registered — no duplicate added."; return;
+  }
+  rows.unshift({id:"r-" + Date.now(), name, gmail, phone, serial,
+                licenceId:"", status:"Pending", issued:"", expires:"", demo:false});
+  save(); render(); $("addDlg").close();
+  ["fName","fGmail","fPhone","fSerial"].forEach(id => $(id).value = "");
+};
+
+let keyRow = null;
+function openKeyDialog(row){
+  keyRow = row;
+  $("keyFor").textContent = row.name + " · " + row.gmail + " · Serial " + row.serial +
+    (row.status === "Blocked" ? " — WARNING: this serial is BLOCKED." : "");
+  $("kLicenceId").value = row.licenceId || nextLicenceId();
+  $("kExpiry").value = row.expires || "";
+  $("keyResult").classList.add("hidden"); $("keyFallback").classList.add("hidden");
+  $("copyKeyBtn").classList.add("hidden"); $("copyMsgBtn").classList.add("hidden");
+  $("keyMsg").textContent = signingKey ? "Private key loaded — key will auto-generate from the serial number."
+                                        : "No private key loaded — load it above for auto generation, or use the offline command.";
+  $("keyDlg").showModal();
+}
+$("keyClose").onclick = () => $("keyDlg").close();
+$("genKeyBtn").onclick = async () => {
+  if (!keyRow) return;
+  const licenceId = $("kLicenceId").value.trim() || nextLicenceId();
+  const expires = $("kExpiry").value || "";
+  if (!signingKey) {
+    $("kCommand").value =
+      "python3 ~/workspace/zipguru/private-keys/make-licence.py --serial " + keyRow.serial +
+      " --name \"" + keyRow.name.replace(/"/g,"") + "\" --gmail " + keyRow.gmail +
+      " --id " + licenceId + (expires ? " --expires " + expires : "");
+    $("keyFallback").classList.remove("hidden");
+    $("keyMsg").textContent = "Run this on your Mac to generate the key offline.";
+    keyRow.licenceId = licenceId; keyRow.expires = expires; save(); render();
+    return;
+  }
+  try {
+    const token = await generateToken(keyRow, licenceId, expires);
+    $("kToken").value = token;
+    $("kMessage").value =
+      "Hello " + keyRow.name + ",\n\nYour ZIPGuru Premium licence is ready.\n\n" +
+      "Licence key:\n" + token + "\n\n" +
+      "How to activate:\n1. Open the ZIPGuru Premium app.\n" +
+      "2. Go to Drive Downloader (Premium) and press Unlock Premium.\n" +
+      "3. Enter your name and Gmail (" + keyRow.gmail + "), paste the licence key, and press Activate.\n\n" +
+      "This licence is locked to your Mac serial " + keyRow.serial +
+      " and works on that Mac only. " + (expires ? "Valid until " + expires + "." : "Lifetime licence.") +
+      "\n\nThank you,\nZIPGuru";
+    $("keyResult").classList.remove("hidden"); $("keyFallback").classList.add("hidden");
+    $("copyKeyBtn").classList.remove("hidden"); $("copyMsgBtn").classList.remove("hidden");
+    if (keyRow.status !== "Blocked") keyRow.status = "Active";
+    keyRow.licenceId = licenceId; keyRow.issued = today(); keyRow.expires = expires;
+    save(); render();
+    $("keyMsg").textContent = "Key generated from serial " + keyRow.serial + " and record marked " + keyRow.status + ". Copy the key or ready message and send it to the buyer.";
+  } catch(e) {
+    $("keyMsg").textContent = "Key generation failed in this browser (Ed25519 WebCrypto may be unavailable). Clear the loaded key and press Generate Key again for the offline command.";
+  }
+};
+$("copyKeyBtn").onclick = e => copyText($("kToken").value, e.target);
+$("copyMsgBtn").onclick = e => copyText($("kMessage").value, e.target);
+
+function download(name, text, type){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+$("exportJsonBtn").onclick = () =>
+  download("zipguru-registry-backup.json", JSON.stringify(rows, null, 2), "application/json");
+$("exportCsvBtn").onclick = () => {
+  const head = "name,gmail,phone,serial,licenceId,status,issued,expires\n";
+  const body = rows.map(r => [r.name,r.gmail,r.phone,r.serial,r.licenceId,displayStatus(r),r.issued,r.expires]
+    .map(v => '"' + String(v||"").replace(/"/g,'""') + '"').join(",")).join("\n");
+  download("zipguru-registry.csv", head + body, "text/csv");
+};
+$("importFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  file.text().then(t => {
+    try {
+      const data = JSON.parse(t);
+      if (!Array.isArray(data)) throw new Error("not a list");
+      if (!confirm("Import " + data.length + " records? This replaces the current registry in this browser.")) return;
+      rows = data; save(); render();
+    } catch(err) { alert("Import failed: file is not a valid registry JSON backup."); }
+  });
+});
+$("resetBtn").onclick = () => {
+  if (confirm("Reset to seed data (your real admin row + demo rows)? Current records in this browser will be replaced. Export a backup first if needed.")) {
+    rows = seed(); save(); render();
+  }
+};
+</script>
+</body>
+</html>
