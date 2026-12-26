@@ -8,7 +8,7 @@ struct ContentView: View {
     @State private var isDropTargeted = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 10) {
 
             // Header
             HStack(spacing: 12) {
@@ -19,12 +19,39 @@ struct ContentView: View {
                     Text("ZIPGuru")
                         .font(.largeTitle)
                         .bold()
-                    Text("Extract ZIP files with ease — Intel + Apple Silicon, macOS 11 or newer")
+                    Text("Extract ZIP files and download Google Drive folders — "
+                        + "Intel + Apple Silicon, macOS 11 or newer")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
                 Spacer()
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
+
+            TabView {
+                extractView
+                    .tabItem {
+                        Image(systemName: "archivebox.fill")
+                        Text("Extract ZIP")
+                    }
+
+                DriveDownloaderView()
+                    .tabItem {
+                        Image(systemName: "icloud.and.arrow.down.fill")
+                        Text("Drive Downloader")
+                    }
+            }
+        }
+        .frame(minWidth: 760, idealWidth: 820, minHeight: 680, idealHeight: 780)
+        .onOpenURL { url in
+            // Finder: right-click a ZIP file → Open With → ZIPGuru
+            vm.addFiles([url])
+        }
+    }
+
+    private var extractView: some View {
+        VStack(alignment: .leading, spacing: 14) {
 
             // Step 1
             HStack {
@@ -161,11 +188,6 @@ struct ContentView: View {
             }
         }
         .padding(20)
-        .frame(minWidth: 720, idealWidth: 780, minHeight: 640, idealHeight: 740)
-        .onOpenURL { url in
-            // Finder: right-click a ZIP file → Open With → ZIPGuru
-            vm.addFiles([url])
-        }
     }
 
     private func handleDrop(_ providers: [NSItemProvider]) {
