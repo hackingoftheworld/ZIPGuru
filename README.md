@@ -64,16 +64,64 @@ Premium app with a licence key made only for your Mac.
 - **macOS 11 Big Sur or newer**, up to the latest macOS
 - Small download: the DMG is about 1.2 MB
 
-## Install
+## Install from Terminal (recommended — no "Open Anyway")
+
+ZIPGuru is not notarized by Apple yet, so installing from the DMG makes
+macOS block the first launch and sends you to
+Settings → Privacy & Security → **Open Anyway** every time. Installing
+from Terminal avoids that completely. Paste this one line into
+Terminal and press Enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hackingoftheworld/ZIPGuru/main/install.sh | bash
+```
+
+The installer downloads the latest release DMG, copies **ZIPGuru**
+into **Applications**, removes the macOS quarantine flag so the app
+opens normally, and creates the `zipguru` Terminal command. Your Mac
+may ask for your password once. The same command also updates
+ZIPGuru to the latest version later.
+
+Already downloaded the DMG? Install from the local file instead:
+
+```bash
+./install.sh /path/to/ZIPGuru-Universal.dmg
+```
+
+> Honest note: the proper long-term fix is Apple Developer
+> notarization ($99/year), which removes the warning for DMG users
+> too. Until then, the Terminal install above is the free workaround.
+> ZIPGuru is **not** notarized — the installer simply clears the
+> quarantine flag on your own Mac, the same thing "Open Anyway" does.
+
+### Install from DMG (alternative)
 
 1. Download `ZIPGuru-Universal.dmg` from the
    [Actions tab](https://github.com/hackingoftheworld/ZIPGuru/actions)
    (latest successful run → Artifacts) or from Releases.
 2. Open the DMG and drag **ZIPGuru** into **Applications**.
-3. First launch: if macOS blocks the app (it is not App Store signed),
-   right-click ZIPGuru and choose **Open**, or use
+3. First launch: if macOS blocks the app, right-click ZIPGuru and
+   choose **Open**, or use
    System Settings → Privacy & Security → **Open Anyway**.
    After that it opens normally every time.
+
+## Use from Terminal
+
+After the Terminal install, ZIPGuru works as a command-line tool too:
+
+```bash
+zipguru --help                 # all commands
+zipguru --version              # show version
+zipguru extract wedding.zip    # extract to ~/Downloads/ZIPGuru-Output
+zipguru extract part1.zip part2.zip --output ~/Desktop/Wedding
+zipguru extract *.zip --merge  # everything into one folder
+zipguru update                 # check for a newer version
+zipguru                        # open the app window
+```
+
+Without `--merge`, each ZIP gets its own folder named after the ZIP
+file. The Free version extracts up to **5 ZIP files at a time** from
+Terminal as well; Premium is unlimited once activated.
 
 ## How to Use
 

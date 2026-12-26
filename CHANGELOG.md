@@ -1,6 +1,14 @@
 # Changelog
 
 ## 0.1.2 — 26 December 2026
+- **Terminal install + command line**: install or update with one
+  Terminal command (`curl -fsSL .../install.sh | bash`) — no DMG
+  dragging and no "Open Anyway" step, because the installer clears
+  the macOS quarantine flag (ZIPGuru is not notarized yet). The
+  installer also creates the `zipguru` command: `zipguru extract
+  file.zip [--output folder] [--merge]`, `zipguru update`,
+  `zipguru --version`, `zipguru --help`. The Free 5-at-a-time limit
+  applies in Terminal too; Premium is unlimited once activated
 - New **Premium** section: Google Drive Downloader preview (locked).
   Premium unlocks downloading whole Google Drive folders — all
   subfolders in the same structure, ultra-fast segmented downloading,
