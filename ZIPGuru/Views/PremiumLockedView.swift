@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 /// Locked Premium screen shown in the free build.
 /// Marketing description only — the Premium feature itself is not
@@ -6,6 +7,9 @@ import SwiftUI
 struct PremiumLockedView: View {
 
     @State private var showUnlockInfo = false
+    @State private var copied = false
+
+    private var serial: String { DeviceSerial.current ?? "Not available" }
 
     private let benefits: [(icon: String, title: String, detail: String)] = [
         ("link.circle.fill",
@@ -34,7 +38,16 @@ struct PremiumLockedView: View {
         ("leaf.fill",
          "Internet saved",
          "Files already downloaded are skipped and partial files resume "
-            + "instead of restarting, so your internet data is never wasted.")
+            + "instead of restarting, so your internet data is never wasted."),
+        ("infinity.circle.fill",
+         "Unlimited ZIP extraction",
+         "The Free version extracts up to 5 ZIP files at a time. Premium "
+            + "removes the limit — queue as many ZIP files as you like."),
+        ("lock.shield.fill",
+         "Licence locked to your Mac",
+         "Your Premium licence is locked to your Mac's serial number — "
+            + "safe and personal. One licence works on one Mac only and "
+            + "cannot be transferred to another computer.")
     ]
 
     var body: some View {
@@ -100,6 +113,38 @@ struct PremiumLockedView: View {
                         .fill(Color.gray.opacity(0.06))
                 )
 
+                // Device serial for buying Premium
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Buying Premium? Your Mac's serial number")
+                        .font(.headline)
+                    Text("Premium is locked to one Mac. After payment, send "
+                        + "this serial number to the seller and you will "
+                        + "receive the Premium app with a licence key made "
+                        + "only for this Mac. The licence cannot be "
+                        + "transferred to another computer.")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 10) {
+                        Text(serial)
+                            .font(.system(.body, design: .monospaced))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .fill(Color.gray.opacity(0.10))
+                            )
+                        Button(copied ? "Copied ✓" : "Copy") {
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(
+                                serial, forType: .string
+                            )
+                            copied = true
+                        }
+                        .controlSize(.large)
+                    }
+                }
+
                 // Unlock
                 VStack(alignment: .leading, spacing: 8) {
                     Button("Unlock Premium") {
@@ -121,9 +166,10 @@ struct PremiumLockedView: View {
         .alert(isPresented: $showUnlockInfo) {
             Alert(
                 title: Text("ZIPGuru Premium"),
-                message: Text("Premium is coming soon. The Google Drive "
-                    + "Downloader will unlock with a Premium purchase — "
-                    + "please contact us to buy Premium and get the full version."),
+                message: Text("Please contact us to buy Premium. Send your "
+                    + "Mac's serial number shown on this screen — you will "
+                    + "receive the Premium app with a licence key locked "
+                    + "to this Mac only."),
                 dismissButton: .default(Text("OK"))
             )
         }

@@ -34,6 +34,10 @@ final class MainViewModel: ObservableObject {
     @Published var isExtracting = false
     @Published var statusMessage = ""
 
+    /// Free-version limit alert (never shown in the Premium build).
+    @Published var showLimitAlert = false
+    @Published var limitAlertMessage = ""
+
     private var extractionTask: Task<Void, Never>?
     private var cancelFlag = CancelFlag()
 
@@ -62,9 +66,33 @@ final class MainViewModel: ObservableObject {
             .filter { !existing.contains($0.standardizedFileURL.path) }
             .map { ZipFile(url: $0) }
 
-        zipFiles.append(contentsOf: newFiles)
+        // Free limit: only a limited number of ZIP files can be queued
+        // at one time. Unlimited only when Premium is activated with a
+        // licence locked to this Mac. Completed files no longer count,
+        // so finishing or clearing a batch frees slots.
+        var acceptedFiles = newFiles
+        var notAddedCount = 0
+        if !AppVersion.premiumUnlocked {
+            let activeCount = zipFiles.filter { $0.status != .completed }.count
+            let freeSlots = max(0, AppVersion.freeExtractionLimit - activeCount)
+            if newFiles.count > freeSlots {
+                acceptedFiles = Array(newFiles.prefix(freeSlots))
+                notAddedCount = newFiles.count - freeSlots
+            }
+        }
 
-        if newFiles.isEmpty {
+        zipFiles.append(contentsOf: acceptedFiles)
+
+        if notAddedCount > 0 {
+            let message = "Free version: you can extract up to "
+                + "\(AppVersion.freeExtractionLimit) ZIP files at a time. "
+                + "\(notAddedCount) file(s) were not added. "
+                + "Finish or clear the current list to add more, "
+                + "or upgrade to Premium for unlimited extraction."
+            statusMessage = message
+            limitAlertMessage = message
+            showLimitAlert = true
+        } else if acceptedFiles.isEmpty {
             statusMessage = expanded.isEmpty
                 ? "No ZIP files found. Only .zip files are supported."
                 : "This ZIP is already in the list."

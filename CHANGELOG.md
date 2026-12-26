@@ -5,10 +5,15 @@
   Premium unlocks downloading whole Google Drive folders — all
   subfolders in the same structure, ultra-fast segmented downloading,
   live speed meter, auto-resume when the internet cuts, and an
-  internet-saved counter. Premium is coming soon; ZIP extraction
-  remains free
+  internet-saved counter. ZIP extraction remains free. The Premium
+  licence is device-locked: one licence, one Mac only,
+  non-transferable — the Premium tab shows this Mac's serial number
+  (with Copy) to send to the seller after payment
 - New **Updates** screen: current version and release date, what's new,
   and one-click update checking against GitHub Releases
+- Free extraction limit: up to **5 ZIP files at a time** in the Free
+  version (clear message when the limit is reached; finishing or
+  clearing a batch frees slots). Premium extraction is unlimited
 - Version shown in the app header: Version 0.1.2 • 26 December 2026
 
 ## 1.1.0

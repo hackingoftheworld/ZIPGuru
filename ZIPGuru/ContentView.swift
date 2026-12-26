@@ -52,7 +52,8 @@ struct ContentView: View {
                         + "and auto-resume when the internet cuts",
                     "New Updates screen: see your version, what's new, and "
                         + "check for updates in one click",
-                    "Batch ZIP extraction remains free, as always"
+                    "Free extraction: up to 5 ZIP files at a time — "
+                        + "Premium removes the limit for unlimited extraction"
                 ])
                     .tabItem {
                         Image(systemName: "arrow.triangle.2.circlepath")
@@ -91,6 +92,13 @@ struct ContentView: View {
                         .foregroundColor(.secondary)
                 }
             }
+
+            Text(AppVersion.isPremiumBuild
+                ? "Premium: unlimited extraction"
+                : "Free: up to \(AppVersion.freeExtractionLimit) ZIP files at a time"
+                    + " • Premium: unlimited")
+                .font(.caption)
+                .foregroundColor(.secondary)
 
             // Drop area / list
             ZStack {
@@ -135,6 +143,13 @@ struct ContentView: View {
             .onDrop(of: [UTType.fileURL], isTargeted: $isDropTargeted) { providers in
                 handleDrop(providers)
                 return true
+            }
+            .alert(isPresented: $vm.showLimitAlert) {
+                Alert(
+                    title: Text("Free version limit"),
+                    message: Text(vm.limitAlertMessage),
+                    dismissButton: .default(Text("OK"))
+                )
             }
 
             // Step 2

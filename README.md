@@ -26,10 +26,15 @@ shown in the app as a locked Premium section:
 - **Internet saved** counter: completed files are skipped and partial
   files resume instead of restarting
 
-Premium is coming soon. ZIP extraction is free and stays free.
+ZIP extraction is free for up to **5 ZIP files at a time**; Premium
+removes the limit for unlimited extraction. The **Premium licence is
+locked to your Mac's serial number** — one licence, one Mac only,
+non-transferable, safe and personal. After payment you receive the
+Premium app with a licence key made only for your Mac.
 
 ### Batch extraction
-- Extract **many ZIP files in one queue** — add them all, press Extract once
+- Extract **up to 5 ZIP files in one queue** in the Free version — add
+  them all, press Extract once (Premium: unlimited extraction)
 - **Drag and drop** ZIP files or a whole folder straight into the window
 - Pick files or a folder with the file picker; a folder's ZIPs are added automatically
 - Open any ZIP from Finder with **right-click → Open With → ZIPGuru**
@@ -80,7 +85,10 @@ Premium is coming soon. ZIP extraction is free and stays free.
 
 ### Google Drive Downloader (Premium)
 Open the **Drive Downloader (Premium)** tab to see what Premium offers.
-Premium is coming soon — contact us to buy Premium and unlock it.
+To buy Premium, copy your Mac's serial number shown on that tab and
+send it to the seller after payment. You will receive the Premium app
+with a licence key locked to that Mac only — it cannot be transferred
+to another computer.
 
 ### Check for updates
 Open the **Updates** tab to see your version, what's new, and check for
