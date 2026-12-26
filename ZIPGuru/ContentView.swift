@@ -19,8 +19,11 @@ struct ContentView: View {
                     Text("ZIPGuru")
                         .font(.largeTitle)
                         .bold()
-                    Text("Extract ZIP files and download Google Drive folders — "
+                    Text("Extract ZIP files with ease — "
                         + "Intel + Apple Silicon, macOS 11 or newer")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    Text(AppVersion.displayText)
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -36,10 +39,24 @@ struct ContentView: View {
                         Text("Extract ZIP")
                     }
 
-                DriveDownloaderView()
+                PremiumLockedView()
                     .tabItem {
-                        Image(systemName: "icloud.and.arrow.down.fill")
-                        Text("Drive Downloader")
+                        Image(systemName: "lock.fill")
+                        Text("Drive Downloader (Premium)")
+                    }
+
+                UpdatesView(whatsNew: [
+                    "New Premium section: Google Drive Downloader preview — "
+                        + "download whole Drive folders with all subfolders, "
+                        + "ultra-fast segmented downloading, live speed meter "
+                        + "and auto-resume when the internet cuts",
+                    "New Updates screen: see your version, what's new, and "
+                        + "check for updates in one click",
+                    "Batch ZIP extraction remains free, as always"
+                ])
+                    .tabItem {
+                        Image(systemName: "arrow.triangle.2.circlepath")
+                        Text("Updates")
                     }
             }
         }
