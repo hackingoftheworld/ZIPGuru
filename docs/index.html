@@ -70,25 +70,101 @@ h1 .g{color:var(--green)} h1 .a{color:var(--amber)}
 .hero-cta{display:flex;gap:13px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 .hero-meta{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--dim)}
 
-/* Animated terminal */
-.term-wrap{max-width:860px;margin:40px auto 0;text-align:left}
-.terminal{background:#05080a;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.65);transform-origin:50% 0;animation:termOpen .9s cubic-bezier(.2,.9,.25,1) both}
-@keyframes termOpen{from{opacity:0;transform:perspective(900px) rotateX(9deg) translateY(26px) scale(.97)}to{opacity:1;transform:none}}
-.term-bar{display:flex;align-items:center;gap:8px;background:#0d130e;border-bottom:1px solid var(--line);padding:12px 16px}
-.tdot{width:12px;height:12px;border-radius:50%}
-.tdot.r{background:#ff5f57}.tdot.y{background:#febc2e}.tdot.g{background:#28c840}
-.term-title{flex:1;text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
-.replay{background:transparent;border:1px solid var(--line2);color:var(--muted);font-family:var(--mono);font-size:12px;border-radius:7px;padding:4px 11px;cursor:pointer}
+/* Mac story animation */
+.mac-story{max-width:920px;margin:44px auto 0;text-align:center}
+.macbook{position:relative;max-width:880px;margin:0 auto;perspective:1400px}
+.mac-lid{position:relative;background:#111;border:1px solid #333;border-bottom:none;border-radius:18px 18px 0 0;padding:12px 12px 0;transform-origin:50% 100%;transition:transform 1.5s cubic-bezier(.25,.8,.3,1),opacity .6s;box-shadow:0 34px 90px rgba(0,0,0,.7)}
+.mac-story.lid-closed .mac-lid{transform:rotateX(-72deg)}
+.mac-story.lid-closed .mac-screen{opacity:.15}
+.mac-screen{position:relative;aspect-ratio:16/10;border-radius:8px 8px 0 0;overflow:hidden;background:linear-gradient(150deg,#1b3a5c 0%,#14532d 48%,#3b2f63 100%);transition:opacity .8s;text-align:left;font-size:clamp(9px,1.55vw,13.5px);color:#fff}
+.mac-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 78% 12%,rgba(255,178,36,.35),transparent 65%),radial-gradient(620px 380px at 12% 88%,rgba(56,225,255,.28),transparent 65%)}
+.mac-base{position:relative;height:22px;margin:0 -34px;background:linear-gradient(180deg,#3a3f44,#17191c);clip-path:polygon(3.5% 0,96.5% 0,100% 100%,0 100%);border-radius:0 0 14px 14px;box-shadow:0 22px 44px rgba(0,0,0,.6)}
+.mac-base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:17%;height:7px;background:#0c0d0f;border-radius:0 0 10px 10px}
+.menubar{position:absolute;top:0;left:0;right:0;height:26px;display:flex;align-items:center;gap:16px;padding:0 14px;background:rgba(20,24,28,.55);backdrop-filter:blur(10px);font-size:.92em;z-index:30}
+.menubar b{font-weight:700}.menubar .sp{flex:1}.menubar .dim2{opacity:.85}
+.dock{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:7px;align-items:flex-end;padding:7px 9px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:18px;backdrop-filter:blur(14px);z-index:30}
+.dock-icon{width:clamp(26px,4.6vw,42px);height:clamp(26px,4.6vw,42px);border-radius:24%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05em;box-shadow:0 4px 12px rgba(0,0,0,.35);position:relative;flex:none}
+.dock-icon::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#fff;opacity:0}
+.dock-icon.running::after{opacity:.95}
+.di-finder{background:linear-gradient(90deg,#57b6ff 50%,#bfe3ff 50%);color:#0b3b66}
+.di-web{background:radial-gradient(circle at 50% 50%,#fff 0 34%,#2f9bff 36% 100%);color:#d33}
+.di-mail{background:linear-gradient(180deg,#fff,#cfe4ff);color:#2470d8}
+.di-photos{background:#fff;color:#f59e0b}
+.di-music{background:linear-gradient(145deg,#ff5f7a,#d81b60);color:#fff}
+.di-term{background:#05080a;color:var(--green);font-family:var(--mono);border:1px solid #2c3a2e}
+.di-apps{background:rgba(240,240,245,.92);color:#444;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:22%}
+.di-apps i{background:#8a8f98;border-radius:2px;display:block}
+.di-zg{background:linear-gradient(145deg,#12351d,#071a0d);color:var(--green);font-family:var(--mono);border:1px solid var(--green2)}
+.di-trash{background:linear-gradient(180deg,#e8edf2,#aeb8c2);color:#5b6672}
+.mac-window{position:absolute;background:rgba(246,247,249,.97);color:#1c1e21;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.mac-window.show{opacity:1;transform:none}
+.win-bar{display:flex;align-items:center;gap:7px;padding:8px 12px;background:linear-gradient(180deg,#f2f3f5,#e3e5e9);border-bottom:1px solid #d4d7dc}
+.win-bar .tdot{width:11px;height:11px}
+.win-title{flex:1;text-align:center;font-weight:650;color:#444a52;font-size:.95em}
+.apps-window{left:13%;top:11%;width:64%;height:70%;z-index:10}
+.apps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:18px 22px}
+.app-tile{text-align:center;font-size:.88em;color:#333;transition:opacity .5s,transform .5s}
+.app-tile .tile-icon{width:clamp(34px,6vw,56px);height:clamp(34px,6vw,56px);margin:0 auto 5px;border-radius:24%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25em;box-shadow:0 5px 14px rgba(0,0,0,.22);position:relative}
+.tile-zg{opacity:0;transform:scale(.5)}
+.tile-zg.appear{opacity:1;transform:scale(1)}
+.tile-zg .new-badge{position:absolute;top:-8px;right:-14px;background:var(--amber);color:#1d1200;font-size:.62em;font-weight:900;letter-spacing:.05em;border-radius:99px;padding:2px 7px;box-shadow:0 3px 9px rgba(0,0,0,.3)}
+.tile-zg.appear .tile-icon{outline:2.5px solid var(--green2);outline-offset:2px}
+.term-window{right:5%;top:15%;width:74%;height:68%;z-index:20;background:#05080a;color:#d6ffe0}
+.term-window .win-bar{background:#0d130e;border-bottom-color:#1e2b20}
+.term-window .win-title{color:#7d927f;font-family:var(--mono);font-weight:400}
+.mac-term-body{font-family:var(--mono);font-size:.94em;line-height:1.72;padding:14px 16px;white-space:pre-wrap;word-break:break-word}
+.mac-term-body .p{color:var(--green);font-weight:700}
+.mac-term-body .dim{color:#7d927f}.mac-term-body .ok{color:var(--green)}.mac-term-body .warn{color:var(--amber)}
+.app-window{left:7%;top:9%;width:86%;height:78%;z-index:25;background:#0b100c;color:var(--text);border:1px solid var(--line2)}
+.app-window .win-bar{background:#0d130e;border-bottom-color:var(--line)}
+.app-window .win-title{color:var(--muted)}
+.app-head{display:flex;align-items:center;gap:10px;padding:12px 16px 0}
+.app-head .mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(145deg,#12351d,#0a1f10);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--green);font-family:var(--mono);font-weight:800}
+.app-head b{font-size:1.25em}.app-head span{color:var(--dim);font-size:.9em}
+.app-tabs{display:flex;gap:6px;padding:12px 16px 0;flex-wrap:wrap}
+.app-tab{font-size:.92em;font-weight:650;color:var(--muted);border:1px solid var(--line);border-bottom:none;border-radius:9px 9px 0 0;padding:7px 13px;background:#0e1510;transition:background .3s,color .3s}
+.app-tab.active{background:#14231a;color:var(--green)}
+.app-tab .prem{color:var(--amber);font-size:.85em}
+.app-pane{display:none;border-top:1px solid var(--line);margin:0 16px;padding:15px 2px;font-size:.96em}
+.app-pane.active{display:block;animation:paneIn .4s both}
+@keyframes paneIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.pane-row{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;background:#0e1510;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;font-family:var(--mono);font-size:.92em}
+.pane-row .ok{color:var(--green)}.pane-row .dim{color:var(--dim)}.pane-row .gold{color:var(--amber)}
+.mini-bar{height:10px;background:#12200f;border-radius:99px;overflow:hidden;margin:11px 0 8px}
+.mini-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green2),var(--green));transition:width .35s linear}
+.pane-note{color:var(--muted)}.pane-note b{color:var(--text)}.pane-note .gold{color:var(--amber);font-weight:700}
+.link-field{font-family:var(--mono);font-size:.9em;background:#05080a;border:1px solid var(--line2);border-radius:9px;padding:9px 12px;color:#d6ffe0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px}
+.drive-flex{display:flex;gap:16px;align-items:center}
+.drive-files{flex:1;min-width:0}
+.mini-meter{flex:none;text-align:center;width:118px}
+.mini-meter svg{width:118px;height:76px}
+.mini-meter b{display:block;font-family:var(--mono);font-size:1.55em;color:var(--green);margin-top:-30px}
+.mini-meter span{font-family:var(--mono);font-size:.82em;color:var(--muted)}
+.update-check{display:inline-block;background:var(--green2);color:#04150a;font-weight:750;border-radius:9px;padding:8px 16px;margin:8px 0}
+.mac-cursor{position:absolute;left:50%;top:55%;width:22px;height:22px;z-index:40;transition:left .95s cubic-bezier(.3,.7,.3,1),top .95s cubic-bezier(.3,.7,.3,1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));pointer-events:none}
+.mac-cursor .click-ring{position:absolute;left:-9px;top:-9px;width:34px;height:34px;border:2.5px solid #fff;border-radius:50%;opacity:0}
+.mac-cursor.clicked .click-ring{animation:clickRing .55s ease-out}
+@keyframes clickRing{from{opacity:.95;transform:scale(.35)}to{opacity:0;transform:scale(1.25)}}
+.mac-caption{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.mac-caption p{font-family:var(--mono);font-size:14.5px;color:var(--muted);min-height:1.6em}
+.mac-caption p b{color:var(--green)}
+@media(max-width:640px){
+  .mac-base{margin:0 -12px;height:15px}
+  .mac-lid{padding:7px 7px 0;border-radius:12px 12px 0 0}
+  .menubar{gap:9px;height:21px;padding:0 9px}
+  .menubar .hide-sm{display:none}
+  .dock{gap:4px;padding:5px 6px;bottom:5px;border-radius:14px}
+  .apps-grid{gap:9px 5px;padding:12px}
+  .app-pane{margin:0 10px;padding:11px 0}
+  .drive-flex{gap:9px}.mini-meter{width:88px}.mini-meter svg{width:88px;height:58px}
+}
+
+.replay{background:transparent;border:1px solid var(--line2);color:var(--muted);font-family:var(--mono);font-size:12.5px;border-radius:8px;padding:6px 13px;cursor:pointer}
 .replay:hover{color:var(--green);border-color:var(--green)}
-.term-body{font-family:var(--mono);font-size:clamp(12.5px,2vw,14.5px);line-height:1.75;padding:20px 22px 24px;min-height:352px;white-space:pre-wrap;word-break:break-word}
-.term-body .p{color:var(--green);font-weight:700}
-.term-body .cmd{color:#eaffef}
-.term-body .dim{color:var(--dim)}
-.term-body .ok{color:var(--green)}
-.term-body .warn{color:var(--amber)}
-.term-body .cy{color:var(--cyan)}
-.cursor{display:inline-block;width:8px;height:1.05em;background:var(--green);vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(1) infinite}
+.cursor{display:inline-block;width:7px;height:1.05em;background:var(--green);vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+.tdot{width:12px;height:12px;border-radius:50%;flex:none}
+.tdot.r{background:#ff5f57}.tdot.y{background:#febc2e}.tdot.g{background:#28c840}
 
 /* Sections */
 section{padding:76px 0 8px}
@@ -211,14 +287,93 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
   </div>
   <p class="hero-meta">Free build is open source &nbsp;•&nbsp; Premium is a separate, private, device-locked licence</p>
 
-  <div class="term-wrap">
-    <div class="terminal" role="img" aria-label="Animated terminal showing the ZIPGuru install command being typed and running, then a ZIP file being extracted">
-      <div class="term-bar">
-        <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
-        <span class="term-title">Terminal — zsh</span>
-        <button class="replay" id="replayBtn" type="button">↻ replay</button>
+  <div class="mac-story" id="macStory">
+    <div class="macbook">
+      <div class="mac-lid">
+        <div class="mac-screen" role="img" aria-label="Animated MacBook showing ZIPGuru being installed from Terminal, then opened from Applications to extract ZIPs, download a Drive folder and check for updates">
+          <div class="menubar"><b>&#63743;</b><b>Finder</b><span class="hide-sm">File</span><span class="hide-sm">Edit</span><span class="hide-sm">View</span><span class="sp"></span><span class="dim2">Wi-Fi&nbsp;&nbsp;100%</span><span id="macClock">Sat 26 Dec&nbsp;&nbsp;11:16</span></div>
+
+          <div class="mac-window apps-window" id="appsWindow" aria-hidden="true">
+            <div class="win-bar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="win-title">Applications</span></div>
+            <div class="apps-grid">
+              <div class="app-tile"><div class="tile-icon di-finder">◐</div>Finder</div>
+              <div class="app-tile"><div class="tile-icon di-web">◎</div>Safari</div>
+              <div class="app-tile"><div class="tile-icon di-mail">✉</div>Mail</div>
+              <div class="app-tile"><div class="tile-icon di-photos">✿</div>Photos</div>
+              <div class="app-tile"><div class="tile-icon di-music">♪</div>Music</div>
+              <div class="app-tile"><div class="tile-icon" style="background:#fff7cc;color:#8a6d00">☰</div>Notes</div>
+              <div class="app-tile" id="tileTerminal"><div class="tile-icon di-term">&gt;_</div>Terminal</div>
+              <div class="app-tile tile-zg" id="tileZipguru"><div class="tile-icon di-zg">&gt;_<span class="new-badge">NEW</span></div>ZIPGuru</div>
+            </div>
+          </div>
+
+          <div class="mac-window term-window" id="termWindow" aria-hidden="true">
+            <div class="win-bar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="win-title">Terminal — zsh</span></div>
+            <div class="mac-term-body" id="macTermBody"></div>
+          </div>
+
+          <div class="mac-window app-window" id="appWindow" aria-hidden="true">
+            <div class="win-bar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="win-title">ZIPGuru</span></div>
+            <div class="app-head"><span class="mark">&gt;_</span><b>ZIPGuru</b><span>Version 0.1.2 • 26 December 2026</span></div>
+            <div class="app-tabs">
+              <span class="app-tab active" id="tabExtract">Extract ZIP</span>
+              <span class="app-tab" id="tabDrive">Drive Downloader <span class="prem">(Premium)</span></span>
+              <span class="app-tab" id="tabUpdates">Updates</span>
+            </div>
+            <div class="app-pane active" id="paneExtract">
+              <div class="pane-row"><span>wedding-part1.zip</span><span class="ok" data-extract-state>waiting</span></div>
+              <div class="pane-row"><span>wedding-part2.zip</span><span class="ok" data-extract-state>waiting</span></div>
+              <div class="pane-row"><span>photos.zip</span><span class="ok" data-extract-state>waiting</span></div>
+              <div class="mini-bar"><i id="extractBar"></i></div>
+              <p class="pane-note" id="extractNote">Drop ZIP files here — <b>Free: 5 at a time</b></p>
+            </div>
+            <div class="app-pane" id="paneDrive">
+              <div class="link-field">drive.google.com/drive/folders/ASTHA-X-JANMEJAY</div>
+              <div class="drive-flex">
+                <div class="drive-files">
+                  <div class="pane-row"><span>CLIP / 280 files</span><span class="dim">23.1 GB</span></div>
+                  <div class="pane-row"><span>PHOTOS / 412 files</span><span class="dim">4.6 GB</span></div>
+                  <div class="pane-row"><span>Internet saved</span><span class="gold">3.2 GB</span></div>
+                </div>
+                <div class="mini-meter">
+                  <svg viewBox="0 0 230 150" aria-hidden="true"><path d="M20 135 A100 100 0 0 1 210 135" fill="none" stroke="#16241a" stroke-width="17" stroke-linecap="round"/><path id="miniGaugeArc" d="M20 135 A100 100 0 0 1 210 135" fill="none" stroke="#3dff7a" stroke-width="17" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/></svg>
+                  <b id="miniSpeed">0.0</b><span>MB/s • <span id="miniMbps">0</span> Mbps</span>
+                </div>
+              </div>
+              <div class="mini-bar"><i id="driveBar"></i></div>
+              <p class="pane-note" id="driveNote"><b>Ultra Fast</b> segmented download — same folder structure, no 2 GB parts</p>
+            </div>
+            <div class="app-pane" id="paneUpdates">
+              <div class="pane-row"><span>Current version</span><span class="ok">0.1.2</span></div>
+              <div class="pane-row"><span>Released</span><span class="dim">26 December 2026</span></div>
+              <span class="update-check" id="updateBtn">Check for Updates</span>
+              <p class="pane-note" id="updateNote">What’s new: Drive Downloader Premium, speed meter, auto-resume.</p>
+            </div>
+          </div>
+
+          <div class="dock" aria-hidden="true">
+            <span class="dock-icon di-finder running">◐</span>
+            <span class="dock-icon di-web">◎</span>
+            <span class="dock-icon di-mail">✉</span>
+            <span class="dock-icon di-photos">✿</span>
+            <span class="dock-icon di-music">♪</span>
+            <span class="dock-icon di-term" id="dockTerminal">&gt;_</span>
+            <span class="dock-icon di-apps" id="dockApps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="dock-icon di-zg" id="dockZipguru" style="display:none">&gt;_</span>
+            <span class="dock-icon di-trash">♻</span>
+          </div>
+
+          <div class="mac-cursor" id="macCursor" aria-hidden="true">
+            <span class="click-ring"></span>
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 7-6.5 1.5L9 18 5 3Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
       </div>
-      <div class="term-body" id="termBody" aria-hidden="true"></div>
+      <div class="mac-base"></div>
+    </div>
+    <div class="mac-caption">
+      <p id="macCaption"><b>Watch:</b> how ZIPGuru installs and works on a Mac</p>
+      <button class="replay" id="replayBtn" type="button">↻ replay</button>
     </div>
   </div>
 </header>
@@ -494,107 +649,206 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
   var extra = document.querySelectorAll("[data-copy]");
   for (var i = 0; i < extra.length; i++) wireCopy(extra[i]);
 
-  /* Animated terminal */
-  var body = document.getElementById("termBody");
+  /* Mac story animation: laptop -> Applications -> Terminal install -> ZIPGuru at work */
+  var story = document.getElementById("macStory");
+  var cursor = document.getElementById("macCursor");
+  var caption = document.getElementById("macCaption");
+  var appsWindow = document.getElementById("appsWindow");
+  var termWindow = document.getElementById("termWindow");
+  var appWindow = document.getElementById("appWindow");
+  var tileZipguru = document.getElementById("tileZipguru");
+  var dockZipguru = document.getElementById("dockZipguru");
+  var dockTerminal = document.getElementById("dockTerminal");
+  var termBody = document.getElementById("macTermBody");
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var timers = [];
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
   function clearTimers(){ for (var i=0;i<timers.length;i++) clearTimeout(timers[i]); timers = []; }
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
-
-  var OUTPUT = [
+  function setCaption(step, text){ caption.innerHTML = "<b>" + step + "</b> " + text; }
+  function moveCursor(x, y){ cursor.style.left = x + "%"; cursor.style.top = y + "%"; }
+  function clickCursor(){
+    cursor.classList.remove("clicked");
+    void cursor.offsetWidth;
+    cursor.classList.add("clicked");
+  }
+  function setTab(which){
+    var tabs = {extract:"tabExtract", drive:"tabDrive", updates:"tabUpdates"};
+    var panes = {extract:"paneExtract", drive:"paneDrive", updates:"paneUpdates"};
+    for (var k in tabs) {
+      document.getElementById(tabs[k]).classList.toggle("active", k === which);
+      document.getElementById(panes[k]).classList.toggle("active", k === which);
+    }
+  }
+  function resetStory(){
+    story.classList.remove("lid-closed");
+    appsWindow.classList.remove("show");
+    termWindow.classList.remove("show");
+    appWindow.classList.remove("show");
+    tileZipguru.classList.remove("appear");
+    dockZipguru.style.display = "none";
+    dockTerminal.classList.remove("running");
+    termBody.innerHTML = "";
+    setTab("extract");
+    document.getElementById("extractBar").style.width = "0";
+    document.getElementById("driveBar").style.width = "0";
+    document.getElementById("miniGaugeArc").style.strokeDashoffset = "314";
+    document.getElementById("miniSpeed").textContent = "0.0";
+    document.getElementById("miniMbps").textContent = "0";
+    document.getElementById("extractNote").innerHTML = "Drop ZIP files here — <b>Free: 5 at a time</b>";
+    document.getElementById("driveNote").innerHTML = "<b>Ultra Fast</b> segmented download — same folder structure, no 2 GB parts";
+    document.getElementById("updateNote").textContent = "What’s new: Drive Downloader Premium, speed meter, auto-resume.";
+    var states = document.querySelectorAll("[data-extract-state]");
+    for (var i=0;i<states.length;i++) states[i].textContent = "waiting";
+    moveCursor(50, 55);
+  }
+  function finishedFrame(){
+    resetStory();
+    tileZipguru.classList.add("appear");
+    dockZipguru.style.display = "flex";
+    appWindow.classList.add("show");
+    document.getElementById("extractBar").style.width = "100%";
+    var states = document.querySelectorAll("[data-extract-state]");
+    for (var i=0;i<states.length;i++) states[i].textContent = "✓ done";
+    document.getElementById("extractNote").innerHTML = "<b>5 files extracted.</b> Premium: unlimited extraction.";
+    setCaption("5.", "Extract, download, update — all in one app");
+    moveCursor(72, 30);
+  }
+  var INSTALL_LINES = [
     ["dim",  "  Downloading ZIPGuru v0.1.2 from GitHub Releases…"],
     ["dim",  "  Installing ZIPGuru.app to /Applications…"],
     ["dim",  "  Removing quarantine — no “Open Anyway” needed…"],
-    ["dim",  "  Creating command: /usr/local/bin/zipguru"],
-    ["ok",   "  ✓ Done. ZIPGuru is installed and ready."],
-    ["dim",  ""],
-    ["warn", "  Try it:  zipguru --help"]
+    ["ok",   "  ✓ Done. ZIPGuru is installed and ready."]
   ];
-
-  function finalHTML(){
-    var h = '<span class="p">$</span> <span class="cmd">' + esc(INSTALL_CMD) + '</span>\n';
-    OUTPUT.forEach(function(l){ h += '<span class="' + l[0] + '">' + esc(l[1]) + '</span>\n'; });
-    h += '\n<span class="p">$</span> <span class="cmd">zipguru extract wedding.zip</span>\n';
-    h += '<span class="dim">  wedding.zip  </span><span class="cy">████████████████████</span><span class="dim"> 100%</span>\n';
-    h += '<span class="ok">  ✓ Extracted 1,248 files to ~/Downloads/ZIPGuru-Output/wedding</span>\n';
-    h += '<span class="p">$</span> <span class="cursor"></span>';
-    return h;
-  }
-
-  function play(){
+  function playStory(){
     clearTimers();
-    if (reduced) { body.innerHTML = finalHTML(); return; }
-    body.innerHTML = '<span class="p">$</span> <span class="cursor"></span>';
-    var typed = "";
-    var idx = 0;
-    later(function typeStep(){
-      if (idx < INSTALL_CMD.length) {
-        /* paste-like bursts: a few chars at a time, like a real paste settling */
-        var burst = INSTALL_CMD.length - idx > 40 ? 3 : 1;
-        typed += INSTALL_CMD.substr(idx, burst);
-        idx += burst;
-        body.innerHTML = '<span class="p">$</span> <span class="cmd">' + esc(typed) + '</span><span class="cursor"></span>';
-        later(typeStep, burst === 3 ? 26 : 42);
-      } else {
-        later(runOutput, 520);
-      }
-    }, 750);
-
-    function runOutput(){
-      var h = '<span class="p">$</span> <span class="cmd">' + esc(INSTALL_CMD) + '</span>\n';
-      body.innerHTML = h;
-      var line = 0;
-      (function nextLine(){
-        if (line < OUTPUT.length) {
-          var l = OUTPUT[line++];
-          h += '<span class="' + l[0] + '">' + esc(l[1]) + '</span>\n';
-          body.innerHTML = h;
-          later(nextLine, l[1] === "" ? 260 : 430);
+    if (reduced) { finishedFrame(); return; }
+    resetStory();
+    /* Scene 1: laptop opens */
+    story.classList.add("lid-closed");
+    setCaption("Watch:", "a MacBook opens — this is how ZIPGuru installs and works");
+    later(function(){ story.classList.remove("lid-closed"); }, 650);
+    /* Scene 2: Applications -> Terminal */
+    later(function(){
+      setCaption("1.", "Open Terminal from Applications");
+      moveCursor(66, 90);
+    }, 2400);
+    later(function(){ clickCursor(); appsWindow.classList.add("show"); }, 3450);
+    later(function(){ moveCursor(53, 56); }, 4200);
+    later(function(){
+      clickCursor();
+      dockTerminal.classList.add("running");
+      termWindow.classList.add("show");
+      termBody.innerHTML = '<span class="p">$</span> <span class="cursor"></span>';
+    }, 5250);
+    /* Scene 3: paste command, install runs */
+    later(function(){
+      setCaption("2.", "Paste one command and press Enter");
+      var typed = "", idx = 0;
+      (function typeStep(){
+        if (idx < INSTALL_CMD.length) {
+          var burst = INSTALL_CMD.length - idx > 36 ? 4 : 2;
+          typed += INSTALL_CMD.substr(idx, burst);
+          idx += burst;
+          termBody.innerHTML = '<span class="p">$</span> ' + esc(typed) + '<span class="cursor"></span>';
+          later(typeStep, 34);
         } else {
-          later(demoExtract, 650);
+          later(installOutput, 550);
         }
       })();
-      function demoExtract(){
-        var cmd2 = "zipguru extract wedding.zip";
-        var j = 0, t2 = "";
-        var base = h + '\n<span class="p">$</span> ';
-        (function type2(){
-          if (j < cmd2.length) {
-            t2 += cmd2.charAt(j++);
-            body.innerHTML = base + '<span class="cmd">' + esc(t2) + '</span><span class="cursor"></span>';
-            later(type2, 46);
-          } else {
-            later(progress, 480);
-          }
-        })();
-        function progress(){
-          var pct = 0;
-          var head = base + '<span class="cmd">' + esc(cmd2) + '</span>\n';
-          (function step(){
-            pct += 7;
-            if (pct > 100) pct = 100;
-            var filled = Math.round(pct / 5);
-            var bar = "";
-            for (var k = 0; k < 20; k++) bar += k < filled ? "█" : "░";
-            body.innerHTML = head + '<span class="dim">  wedding.zip  </span><span class="cy">' + bar + '</span><span class="dim"> ' + pct + '%</span>';
-            if (pct < 100) { later(step, 95); }
-            else {
-              later(function(){
-                body.innerHTML = head +
-                  '<span class="dim">  wedding.zip  </span><span class="cy">████████████████████</span><span class="dim"> 100%</span>\n' +
-                  '<span class="ok">  ✓ Extracted 1,248 files to ~/Downloads/ZIPGuru-Output/wedding</span>\n' +
-                  '<span class="p">$</span> <span class="cursor"></span>';
-                later(play, 6500); /* loop */
-              }, 420);
-            }
-          })();
+    }, 5900);
+    function installOutput(){
+      setCaption("3.", "ZIPGuru installs — no “Open Anyway”, no malware warning");
+      var h = '<span class="p">$</span> ' + esc(INSTALL_CMD) + "\n";
+      termBody.innerHTML = h;
+      var line = 0;
+      (function nextLine(){
+        if (line < INSTALL_LINES.length) {
+          var l = INSTALL_LINES[line++];
+          h += '<span class="' + l[0] + '">' + esc(l[1]) + "</span>\n";
+          termBody.innerHTML = h;
+          later(nextLine, 620);
+        } else {
+          later(openFromApplications, 800);
         }
-      }
+      })();
+    }
+    /* Scene 4: ZIPGuru appears in Applications, open it */
+    function openFromApplications(){
+      termWindow.classList.remove("show");
+      tileZipguru.classList.add("appear");
+      dockZipguru.style.display = "flex";
+      setCaption("4.", "Open ZIPGuru from Applications");
+      moveCursor(69, 56);
+      later(function(){
+        clickCursor();
+        appWindow.classList.add("show");
+        later(demoExtract, 900);
+      }, 1150);
+    }
+    /* Scene 5a: extract demo */
+    function demoExtract(){
+      setCaption("5.", "Extract, download, update — all in one app");
+      setTab("extract");
+      moveCursor(38, 34);
+      var bar = document.getElementById("extractBar");
+      var states = document.querySelectorAll("[data-extract-state]");
+      var pct = 0;
+      (function step(){
+        pct += 10;
+        if (pct > 100) pct = 100;
+        bar.style.width = pct + "%";
+        if (pct >= 40) states[0].textContent = "✓ done";
+        if (pct >= 75) states[1].textContent = "✓ done";
+        if (pct >= 100) {
+          states[2].textContent = "✓ done";
+          document.getElementById("extractNote").innerHTML = "<b>5 files extracted.</b> Premium: unlimited extraction.";
+          later(demoDrive, 1500);
+        } else {
+          later(step, 210);
+        }
+      })();
+    }
+    /* Scene 5b: Drive downloader demo */
+    function demoDrive(){
+      setTab("drive");
+      moveCursor(55, 34);
+      var bar = document.getElementById("driveBar");
+      var arc = document.getElementById("miniGaugeArc");
+      var speedEl = document.getElementById("miniSpeed");
+      var mbpsEl = document.getElementById("miniMbps");
+      var pct = 0;
+      (function step(){
+        pct += 6;
+        if (pct > 82) pct = 82;
+        bar.style.width = pct + "%";
+        var speed = 18 + pct * 0.11 + Math.random() * 1.6;
+        speedEl.textContent = speed.toFixed(1);
+        mbpsEl.textContent = Math.round(speed * 8);
+        arc.style.strokeDashoffset = String(314 - Math.round(314 * Math.min(speed / 32, 1)));
+        if (pct < 82) { later(step, 240); }
+        else {
+          document.getElementById("driveNote").innerHTML = "<b>Auto-resume ready</b> — internet cut? It continues from the exact point.";
+          later(demoUpdates, 1700);
+        }
+      })();
+    }
+    /* Scene 5c: updates demo, then loop */
+    function demoUpdates(){
+      setTab("updates");
+      moveCursor(30, 58);
+      later(function(){
+        clickCursor();
+        document.getElementById("updateNote").innerHTML = "Checking GitHub Releases…";
+        later(function(){
+          document.getElementById("updateNote").innerHTML = "<b style=\"color:var(--green)\">✓ You are up to date</b> — Version 0.1.2 is the latest.";
+          later(playStory, 4200);
+        }, 1100);
+      }, 900);
     }
   }
-  document.getElementById("replayBtn").addEventListener("click", play);
-  play();
+  document.getElementById("replayBtn").addEventListener("click", playStory);
+  playStory();
 
   /* Gentle live speed-meter numbers */
   var sv = document.getElementById("speedVal"), sm = document.getElementById("speedMbps");
