@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZIPGuru — Extract ZIPs. Download Drive folders. Ultra fast.</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo-512.png">
+<meta property="og:image" content="logo-512.png">
 <meta name="description" content="ZIPGuru v0.1.2 for macOS. Free ZIP extraction and a Premium Google Drive folder downloader with Ultra Fast segmented downloads, live speed meter and auto-resume. Install from Terminal in one command.">
 <style>
 :root{
@@ -32,6 +35,8 @@ a:hover{text-decoration:underline}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:700;font-size:20px;color:var(--text)}
 .logo:hover{text-decoration:none}
+.logo-img{width:38px;height:38px;border-radius:9px;box-shadow:0 4px 14px rgba(0,113,227,.32)}
+.hero-logo{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 34px rgba(94,92,230,.35);margin-bottom:20px}
 .logo .mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(145deg,#0a84ff,#0058b8);border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;box-shadow:0 4px 14px rgba(0,113,227,.32)}
 .logo small{display:block;font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.04em}
 .navlinks{display:flex;gap:22px;align-items:center;font-size:14.5px;flex-wrap:wrap}
@@ -79,11 +84,11 @@ h1 .g{color:var(--blue)} h1 .a{color:#e07b00}
 .mac-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 78% 12%,rgba(255,214,10,.38),transparent 65%),radial-gradient(620px 380px at 12% 88%,rgba(10,132,255,.30),transparent 65%),radial-gradient(480px 320px at 88% 92%,rgba(255,55,95,.22),transparent 65%)}
 .mac-base{position:relative;height:22px;margin:0 -34px;background:linear-gradient(180deg,#e8e8ea,#b9babe);clip-path:polygon(3.5% 0,96.5% 0,100% 100%,0 100%);border-radius:0 0 14px 14px;box-shadow:0 20px 38px rgba(0,0,0,.16)}
 .mac-base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:17%;height:7px;background:#a9aab0;border-radius:0 0 10px 10px}
-.stage-fade{position:absolute;inset:0;background:linear-gradient(150deg,#d8ecff,#fff3d6);opacity:0;pointer-events:none;z-index:35;will-change:opacity}
+.stage-fade{position:absolute;inset:0;background:linear-gradient(150deg,#d8ecff,#fff3d6);opacity:0;pointer-events:none;z-index:32;will-change:opacity}
 .menubar{position:absolute;top:0;left:0;right:0;height:26px;display:flex;align-items:center;gap:16px;padding:0 14px;background:rgba(246,246,248,.72);backdrop-filter:blur(14px);font-size:.92em;z-index:30;color:#1d1d1f;border-bottom:1px solid rgba(0,0,0,.06)}
 .menubar b{font-weight:700}.menubar .sp{flex:1}.menubar .dim2{opacity:.85}
 .dock{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:7px;align-items:flex-end;padding:7px 9px;background:rgba(246,246,248,.55);border:1px solid rgba(255,255,255,.65);border-radius:18px;backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.14);z-index:30}
-.dock-icon{width:clamp(26px,4.6vw,42px);height:clamp(26px,4.6vw,42px);border-radius:24%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05em;box-shadow:0 4px 12px rgba(0,0,0,.18);position:relative;flex:none;transform-origin:50% 100%;will-change:transform}
+.dock-icon{width:clamp(26px,4.6vw,42px);height:clamp(26px,4.6vw,42px);max-width:42px;max-height:42px;overflow:hidden;border-radius:24%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05em;box-shadow:0 4px 12px rgba(0,0,0,.18);position:relative;flex:none;transform-origin:50% 100%;will-change:transform}
 .dock-icon::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#3a3a3c;opacity:0;transition:opacity .4s}
 .dock-icon.running::after{opacity:.95}
 .di-finder{background:linear-gradient(90deg,#57b6ff 50%,#bfe3ff 50%);color:#0b3b66}
@@ -92,11 +97,11 @@ h1 .g{color:var(--blue)} h1 .a{color:#e07b00}
 .di-photos{background:#fff;color:#f59e0b}
 .di-music{background:linear-gradient(145deg,#ff5f7a,#d81b60);color:#fff}
 .di-term{background:#1c1c1e;color:#30d158;font-family:var(--mono);border:1px solid #3a3a3c}
-.di-apps{background:rgba(240,240,245,.92);color:#444;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:22%}
+.di-apps{background:rgba(240,240,245,.92);color:#444;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;padding:7px;overflow:hidden}
 .di-apps i{background:#8a8f98;border-radius:2px;display:block}
 .di-zg{background:linear-gradient(145deg,#0a84ff,#0058b8);color:#fff;font-family:var(--mono);border:1px solid rgba(0,0,0,.08)}
 .di-trash{background:linear-gradient(180deg,#e8edf2,#aeb8c2);color:#5b6672}
-.mac-window{position:absolute;background:rgba(246,247,249,.97);color:#1c1e21;border-radius:12px;box-shadow:0 24px 56px rgba(0,0,0,.22);overflow:hidden;opacity:0;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
+.mac-window{position:absolute;background:rgba(246,247,249,.97);color:#1c1e21;border-radius:12px;box-shadow:0 24px 56px rgba(0,0,0,.22);overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
 .win-bar{display:flex;align-items:center;gap:7px;padding:8px 12px;background:linear-gradient(180deg,#f2f3f5,#e3e5e9);border-bottom:1px solid #d4d7dc}
 .win-bar .tdot{width:11px;height:11px}
 .win-title{flex:1;text-align:center;font-weight:650;color:#444a52;font-size:.95em}
@@ -146,7 +151,7 @@ h1 .g{color:var(--blue)} h1 .a{color:#e07b00}
 .click-glow{box-shadow:0 0 0 5px rgba(0,113,227,.65),0 0 26px 8px rgba(0,113,227,.45)!important}
 .step-dots{display:flex;gap:9px;justify-content:center;margin-top:16px}
 .step-dots span{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--dim);background:#fff;border:1.5px solid var(--line2);transition:all .45s cubic-bezier(.22,1,.36,1)}
-.step-dots span.on{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.22);box-shadow:0 6px 16px rgba(0,113,227,.4)}
+.step-dots span.on{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.15);box-shadow:0 6px 16px rgba(0,113,227,.4)}
 .step-dots span.done{background:#e3f0ff;border-color:#b9d6fb;color:var(--blue)}
 .mac-caption{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
 .mac-caption p{font-family:var(--mono);font-size:14.5px;color:var(--muted);min-height:1.6em;will-change:transform,opacity}
@@ -258,7 +263,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
 <div class="wrap">
 
 <nav>
-  <a class="logo" href="#top"><!-- LOGO: drop <img class="logo-img" src="logo.png" alt="ZIPGuru"> here to replace the mark --><span class="mark">&gt;_</span><span>ZIPGuru<small>macOS ZIP + Drive Downloader</small></span></a>
+  <a class="logo" href="#top"><img class="logo-img" src="logo.svg" alt="ZIPGuru logo"><span>ZIPGuru<small>macOS ZIP + Drive Downloader</small></span></a>
   <div class="navlinks">
     <a href="#features">Features</a>
     <a href="#premium">Premium</a>
@@ -271,6 +276,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
 </nav>
 
 <header class="hero" id="top">
+  <img class="hero-logo" src="logo.svg" alt="ZIPGuru logo">
   <div class="badge"><span class="dot"></span> v0.1.2 &nbsp;•&nbsp; 26 December 2026 &nbsp;•&nbsp; macOS 11+ &nbsp;•&nbsp; Intel + Apple Silicon</div>
   <h1>Extract ZIPs.<br>Download <span class="a">Drive folders</span>.<br><span class="g">Ultra fast.</span></h1>
   <p class="sub">ZIPGuru is a small, fast Mac app by <strong>Mahesh Aloriya</strong>. Free ZIP extraction for everyone — and a Premium Google Drive downloader that pulls a whole folder, <strong>all subfolders in the same structure, no 2&nbsp;GB zip parts</strong>, at full line speed.</p>
@@ -696,6 +702,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
 
   var TOTAL = 27000;
   function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function clamp(v, lo, hi){ return v < lo ? lo : v > hi ? hi : v; }
   function lerp(a, b, p){ return a + (b - a) * p; }
   function easeOutQuint(p){ p = clamp01(p); return 1 - Math.pow(1 - p, 5); }
   function easeInOutQuint(p){ p = clamp01(p); return p < .5 ? 16*p*p*p*p*p : 1 - Math.pow(-2*p + 2, 5) / 2; }
@@ -710,8 +717,11 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
                   tileZipguru:{x:69,y:56}, termBody:{x:62,y:46}, tabExtract:{x:38,y:34},
                   tabDrive:{x:55,y:34}, updateBtn:{x:30,y:58}, rest:{x:64,y:40} };
   var winGeo = {};
-  var dockCenters = [];
   function measureAll(){
+    var saved = [appsWindow, termWindow, appWindow, tileZipguru].map(function(w){
+      return { el:w, tr:w.style.transform, op:w.style.opacity, vis:w.style.visibility };
+    });
+    saved.forEach(function(x){ x.el.style.transform = "none"; x.el.style.opacity = "0"; x.el.style.visibility = "hidden"; });
     var sr = screenEl.getBoundingClientRect();
     if (sr.width < 10) return;
     SW = sr.width; SH = sr.height;
@@ -728,14 +738,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
     targets.tabExtract = rel(document.getElementById("tabExtract"));
     targets.tabDrive = rel(document.getElementById("tabDrive"));
     [appsWindow, termWindow, appWindow].forEach(function(w){ winGeo[w.id] = rel(w); });
-    measureDock(sr);
-  }
-  function measureDock(sr){
-    sr = sr || screenEl.getBoundingClientRect();
-    dockCenters = dockIcons.map(function(ic){
-      var r = ic.getBoundingClientRect();
-      return { el:ic, cx:r.left + r.width/2 - sr.left };
-    });
+    saved.forEach(function(x){ x.el.style.transform = x.tr; x.el.style.opacity = x.op; x.el.style.visibility = x.vis; });
   }
 
   /* --- timeline state --- */
@@ -826,22 +829,21 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
     [2150,  function(t){ wins.apps.openAt = t; wins.apps.closeAt = -1; }],
     [3050,  function(){ queueCaption("2.", "Open Terminal"); }],
     [3950,  function(t){ bounceAt.dockTerminal = t; dockTerminal.classList.add("running"); }],
+    [3950,  function(t){ wins.apps.closeAt = t; }],
     [4100,  function(t){ wins.term.openAt = t; prepareTerminal(); }],
-    [4300,  function(t){ wins.apps.closeAt = t; }],
     [4900,  function(){ queueCaption("3.", "Paste one command and press Enter"); }],
     [6500,  function(){ queueCaption("3.", "ZIPGuru installs — no \u201cOpen Anyway\u201d, no malware warning"); }],
     [10300, function(t){ wins.term.closeAt = t; dockTerminal.classList.remove("running"); }],
     [10500, function(){
               queueCaption("4.", "Install done. Open ZIPGuru from Applications");
               dockZipguru.style.display = "flex";
-              measureDock();
             }],
     [11400, function(t){ bounceAt.dockApps = t; }],
     [11500, function(t){ wins.apps.openAt = t; wins.apps.closeAt = -1; }],
     [11700, function(t){ tileAppearAt = t; }],
     [12600, function(t){ bounceAt.dockZipguru = t; dockZipguru.classList.add("running"); }],
+    [12600, function(t){ wins.apps.closeAt = t; }],
     [12800, function(t){ wins.app.openAt = t; }],
-    [13050, function(t){ wins.apps.closeAt = t; }],
     [13600, function(){ queueCaption("5.", "Extract, download, update — all in one app"); }],
     [16200, function(){ extractNote.innerHTML = "<b>5 files extracted.</b> Premium: unlimited extraction."; }],
     [16800, function(t){ switchTab("drive", t); }],
@@ -883,27 +885,26 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
     return { x:x, y:y };
   }
 
-  function renderWindow(w, t, extraScale, extraOpacity){
-    var el = w.el, geo = winGeo[el.id] || {cx:SW/2, cy:SH/2};
-    var org = targets[w.origin] || {x:50, y:90};
-    var dx = org.x / 100 * SW - geo.cx, dy = org.y / 100 * SH - geo.cy;
-    var opacity = 0, scale = .55, tx = dx, ty = dy;
+  function renderWindow(w, t){
+    var el = w.el;
+    var opacity = 0, scale = .94, ty = 14;
     if (w.openAt >= 0 && t >= w.openAt) {
-      var p = clamp01((t - w.openAt) / 680);
-      var e = easeOutQuint(p);
-      opacity = easeOutCubic(clamp01(p * 1.7));
-      scale = lerp(.55, 1, easeOutBack(p));
-      tx = dx * (1 - e); ty = dy * (1 - e);
+      var p = clamp01((t - w.openAt) / 560);
+      opacity = easeOutCubic(p);
+      scale = lerp(.94, 1, easeOutBack(p));
+      ty = 14 * (1 - easeOutQuint(p));
       if (w.closeAt >= 0 && t >= w.closeAt) {
-        var cp = clamp01((t - w.closeAt) / 480), ce = easeInCubic(cp);
+        var cp = clamp01((t - w.closeAt) / 240), ce = easeInCubic(cp);
         opacity *= 1 - ce;
-        scale *= 1 - .09 * ce;
-        ty += 16 * ce;
+        scale = lerp(scale, .96, ce);
+        ty += 10 * ce;
       }
     }
-    el.style.opacity = (opacity * (extraOpacity == null ? 1 : extraOpacity)).toFixed(3);
-    el.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" +
-      (scale * (extraScale == null ? 1 : extraScale)).toFixed(4) + ")";
+    opacity = clamp01(opacity);
+    el.style.opacity = opacity.toFixed(3);
+    el.style.visibility = opacity > .01 ? "visible" : "hidden";
+    el.style.transform = "translate3d(0," + ty.toFixed(1) + "px,0) scale(" +
+      clamp(scale, .92, 1.02).toFixed(4) + ")";
   }
 
   function resetStory(){
@@ -932,7 +933,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
       document.getElementById(id).classList.toggle("active", k === "extract");
     });
     /* measure with windows untransformed, then first render applies state */
-    [appsWindow, termWindow, appWindow].forEach(function(w){ w.style.transform = "none"; w.style.opacity = "0"; });
+    [appsWindow, termWindow, appWindow].forEach(function(w){ w.style.transform = "none"; w.style.opacity = "0"; w.style.visibility = "hidden"; });
     tileZipguru.style.transform = "none"; tileZipguru.style.opacity = "0";
     measureAll();
     pillTo = pillRect("extract"); pillFrom = pillTo;
@@ -949,10 +950,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
              : t > TOTAL - 800 ? easeInCubic((t - (TOTAL - 800)) / 800) : 0;
     stageFade.style.opacity = fade.toFixed(3);
 
-    /* windows (Applications gently recedes while Terminal is front) */
-    var termFront = wins.term.openAt >= 0 && t >= wins.term.openAt &&
-                    (wins.term.closeAt < 0 || t < wins.term.closeAt);
-    renderWindow(wins.apps, t, termFront ? .982 : 1, termFront ? .88 : 1);
+    /* windows: exactly one main window in front at a time */
+    renderWindow(wins.apps, t);
     renderWindow(wins.term, t);
     renderWindow(wins.app, t);
 
@@ -961,10 +960,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
       var tp = clamp01((t - tileAppearAt) / 620);
       tileZipguru.style.opacity = easeOutCubic(tp).toFixed(3);
       var zgPress = (t >= 12600 && t < 13060) ? Math.sin((t - 12600) / 460 * Math.PI) : 0;
-      tileZipguru.style.transform = "scale(" + (lerp(.4, 1, easeOutBack(tp)) * (1 - .13 * zgPress)).toFixed(4) + ")";
+      tileZipguru.style.transform = "scale(" + clamp(lerp(.85, 1, easeOutBack(tp)) * (1 - .06 * zgPress), .8, 1.02).toFixed(4) + ")";
     } else {
       tileZipguru.style.opacity = "0";
-      tileZipguru.style.transform = "scale(.4)";
+      tileZipguru.style.transform = "scale(.85)";
     }
 
     /* terminal typing + install output */
@@ -1032,7 +1031,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
     /* update button press */
     var press = 0;
     if (t >= 21600 && t < 22100) press = Math.sin((t - 21600) / 500 * Math.PI);
-    updateBtn.style.transform = "scale(" + (1 - .07 * press).toFixed(4) + ")";
+    updateBtn.style.transform = "scale(" + clamp(1 - .05 * press, .92, 1).toFixed(4) + ")";
 
     /* cursor: curved path, click dip + ripple */
     var pos = cursorPos(t);
@@ -1042,12 +1041,12 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
       var ct = t - clickTimes[ci];
       if (ct >= 0 && ct < 520) {
         var cp2 = ct / 520;
-        cScale = 1 - .2 * Math.sin(Math.min(cp2 * 1.6, 1) * Math.PI);
+        cScale = 1 - .1 * Math.sin(Math.min(cp2 * 1.6, 1) * Math.PI);
         ringOp = .9 * (1 - easeOutCubic(cp2));
-        ringScale = lerp(.3, 1.7, easeOutQuint(cp2));
+        ringScale = lerp(.35, 1.35, easeOutQuint(cp2));
       }
     }
-    cursor.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0) scale(" + cScale.toFixed(3) + ")";
+    cursor.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0) scale(" + clamp(cScale, .9, 1).toFixed(3) + ")";
     /* clicked target glows + presses, so the click point is unmistakable */
     for (var gi = 0; gi < clickTargets.length; gi++) {
       var gt = t - clickTargets[gi].at;
@@ -1055,27 +1054,23 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
       clickTargets[gi].el.classList.toggle("click-glow", glow);
       if (clickTargets[gi].press) {
         var pr = (gt >= 0 && gt < 460) ? Math.sin(gt / 460 * Math.PI) : 0;
-        clickTargets[gi].el.style.transform = "scale(" + (1 - .13 * pr).toFixed(4) + ")";
+        clickTargets[gi].el.style.transform = "scale(" + clamp(1 - .06 * pr, .9, 1).toFixed(4) + ")";
       }
     }
     clickRing.style.opacity = ringOp.toFixed(3);
-    clickRing.style.transform = "scale(" + ringScale.toFixed(3) + ")";
+    clickRing.style.transform = "scale(" + clamp(ringScale, .3, 1.4).toFixed(3) + ")";
 
-    /* dock: launch bounce + magnification near cursor */
-    var nearDock = pos.y > 80;
-    for (var di = 0; di < dockCenters.length; di++) {
-      var dc = dockCenters[di], mag = 1, lift = 0;
-      if (nearDock) {
-        var dist = Math.abs(cx - dc.cx);
-        mag = 1 + .34 * Math.exp(-(dist * dist) / (2 * 46 * 46));
-        lift = -(mag - 1) * 26;
+    /* dock: fixed-size icons, small launch bounce only. NO magnification. */
+    for (var di = 0; di < dockIcons.length; di++) {
+      var icon = dockIcons[di], lift = 0, iScale = 1;
+      var bAt = bounceAt[icon.id];
+      if (bAt != null && t >= bAt && t < bAt + 850) {
+        var bp = (t - bAt) / 850;
+        lift = -Math.abs(Math.sin(bp * Math.PI * 2)) * (1 - bp) * 10;
+        iScale = 1 + .06 * Math.sin(bp * Math.PI);
       }
-      var bAt = bounceAt[dc.el.id];
-      if (bAt != null && t >= bAt && t < bAt + 950) {
-        var bp = (t - bAt) / 950;
-        lift += -Math.abs(Math.sin(bp * Math.PI * 2)) * (1 - bp) * 15;
-      }
-      dc.el.style.transform = "translate3d(0," + lift.toFixed(1) + "px,0) scale(" + mag.toFixed(3) + ")";
+      icon.style.transform = "translate3d(0," + lift.toFixed(1) + "px,0) scale(" +
+        clamp(iScale, 1, 1.15).toFixed(3) + ")";
     }
 
     /* caption crossfade */
@@ -1106,6 +1101,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;colo
     tileZipguru.style.transform = "scale(1)";
     dockZipguru.style.display = "flex";
     appWindow.style.opacity = "1";
+    appWindow.style.visibility = "visible";
     appWindow.style.transform = "none";
     paneEls.extract.style.opacity = "1";
     paneEls.extract.style.transform = "none";
