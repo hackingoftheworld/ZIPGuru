@@ -105,6 +105,36 @@ Already downloaded the DMG? Install from the local file instead:
    System Settings → Privacy & Security → **Open Anyway**.
    After that it opens normally every time.
 
+### Troubleshooting: macOS says "malware", "damaged", or "unidentified developer"
+
+This is the standard macOS Gatekeeper warning for an app that has
+not gone through Apple's paid notarization program. It does **not**
+mean ZIPGuru contains malware — macOS shows similar wording for
+any unnotarized app downloaded from the internet, because the
+download carries a quarantine flag and Apple has no developer
+certificate on file for it.
+
+Safest install, with no warning at all — use the Terminal
+one-liner above:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hackingoftheworld/ZIPGuru/main/install.sh | bash
+```
+
+If you prefer the DMG: drag ZIPGuru into Applications, then
+right-click it and choose **Open**, or go to System Settings →
+Privacy & Security → **Open Anyway**. You only do this once;
+after that ZIPGuru opens normally.
+
+Always download ZIPGuru only from the official GitHub page:
+<https://github.com/hackingoftheworld/ZIPGuru>. If a copy from
+anywhere else warns you, delete it and download from GitHub.
+
+Honest note: permanently removing this warning for DMG installs
+needs an Apple Developer ID certificate and notarization
+($99/year). ZIPGuru is not notarized yet, so until then the
+Terminal install is the warning-free route.
+
 ## Use from Terminal
 
 After the Terminal install, ZIPGuru works as a command-line tool too:
