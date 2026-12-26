@@ -28,9 +28,12 @@ shown in the app as a locked Premium section:
 
 ZIP extraction is free for up to **5 ZIP files at a time**; Premium
 removes the limit for unlimited extraction. The **Premium licence is
-locked to your Mac's serial number** — one licence, one Mac only,
-non-transferable, safe and personal. After payment you receive the
-Premium app with a licence key made only for your Mac.
+locked to your Gmail and your Mac's serial number** — one licence,
+one Mac only, non-transferable, safe and personal. Fill the
+registration form in the Premium tab (name, Gmail, phone optional,
+serial number filled automatically) and send your details after
+payment; you receive the Premium app with a licence key made only
+for your Gmail and your Mac.
 
 ### Batch extraction
 - Extract **up to 5 ZIP files in one queue** in the Free version — add
@@ -163,10 +166,12 @@ Terminal as well; Premium is unlimited once activated.
 
 ### Google Drive Downloader (Premium)
 Open the **Drive Downloader (Premium)** tab to see what Premium offers.
-To buy Premium, copy your Mac's serial number shown on that tab and
-send it to the seller after payment. You will receive the Premium app
-with a licence key locked to that Mac only — it cannot be transferred
-to another computer.
+To buy Premium, fill the registration form on that tab (full name,
+Gmail, phone optional — your Mac's serial number is filled
+automatically) and press **Copy My Details** or **Send Details by
+Email** after payment. You will receive the Premium app with a
+licence key locked to your Gmail and that Mac only — it cannot be
+transferred to another computer.
 
 ### Check for updates
 Open the **Updates** tab to see your version, what's new, and check for

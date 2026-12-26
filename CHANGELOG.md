@@ -15,8 +15,12 @@
   live speed meter, auto-resume when the internet cuts, and an
   internet-saved counter. ZIP extraction remains free. The Premium
   licence is device-locked: one licence, one Mac only,
-  non-transferable — the Premium tab shows this Mac's serial number
-  (with Copy) to send to the seller after payment
+  non-transferable
+- **Premium registration form** in the Premium tab: full name, Gmail,
+  phone (optional), with this Mac's serial number and app version
+  filled automatically. **Copy My Details** and **Send Details by
+  Email** send your information to the seller after payment; the
+  licence key is made only for your Gmail and this Mac
 - New **Updates** screen: current version and release date, what's new,
   and one-click update checking against GitHub Releases
 - Free extraction limit: up to **5 ZIP files at a time** in the Free

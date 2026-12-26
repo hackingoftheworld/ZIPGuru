@@ -6,8 +6,10 @@ import AppKit
 /// part of this build and unlocks with a Premium purchase.
 struct PremiumLockedView: View {
 
+    @AppStorage("premiumBuyerName") private var buyerName = ""
+    @AppStorage("premiumBuyerGmail") private var buyerGmail = ""
+    @AppStorage("premiumBuyerPhone") private var buyerPhone = ""
     @State private var showUnlockInfo = false
-    @State private var copied = false
 
     private var serial: String { DeviceSerial.current ?? "Not available" }
 
@@ -113,36 +115,26 @@ struct PremiumLockedView: View {
                         .fill(Color.gray.opacity(0.06))
                 )
 
-                // Device serial for buying Premium
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Buying Premium? Your Mac's serial number")
+                // Buyer information form for buying Premium
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Get ZIPGuru Premium")
                         .font(.headline)
-                    Text("Premium is locked to one Mac. After payment, send "
-                        + "this serial number to the seller and you will "
-                        + "receive the Premium app with a licence key made "
-                        + "only for this Mac. The licence cannot be "
-                        + "transferred to another computer.")
+                    Text("Fill your information below. After payment, "
+                        + "press \"Copy My Details\" or \"Send Details "
+                        + "by Email\" — you will receive the Premium "
+                        + "app with a licence key made only for your "
+                        + "Gmail and this Mac. The licence is locked to "
+                        + "this Mac and cannot be transferred to "
+                        + "another computer.")
                         .font(.callout)
                         .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    HStack(spacing: 10) {
-                        Text(serial)
-                            .font(.system(.body, design: .monospaced))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                            .background(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .fill(Color.gray.opacity(0.10))
-                            )
-                        Button(copied ? "Copied ✓" : "Copy") {
-                            NSPasteboard.general.clearContents()
-                            NSPasteboard.general.setString(
-                                serial, forType: .string
-                            )
-                            copied = true
-                        }
-                        .controlSize(.large)
-                    }
+                    BuyerInfoFormView(
+                        name: $buyerName,
+                        gmail: $buyerGmail,
+                        phone: $buyerPhone,
+                        serial: serial
+                    )
                 }
 
                 // Unlock
@@ -166,10 +158,11 @@ struct PremiumLockedView: View {
         .alert(isPresented: $showUnlockInfo) {
             Alert(
                 title: Text("ZIPGuru Premium"),
-                message: Text("Please contact us to buy Premium. Send your "
-                    + "Mac's serial number shown on this screen — you will "
-                    + "receive the Premium app with a licence key locked "
-                    + "to this Mac only."),
+                message: Text("Please fill your name, Gmail and phone on "
+                    + "this screen, then press \"Send Details by Email\" "
+                    + "or \"Copy My Details\" after payment. You will "
+                    + "receive the Premium app with a licence key made "
+                    + "only for your Gmail and this Mac."),
                 dismissButton: .default(Text("OK"))
             )
         }
