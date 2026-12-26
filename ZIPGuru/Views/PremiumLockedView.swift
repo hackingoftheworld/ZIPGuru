@@ -9,7 +9,7 @@ struct PremiumLockedView: View {
     @AppStorage("premiumBuyerName") private var buyerName = ""
     @AppStorage("premiumBuyerGmail") private var buyerGmail = ""
     @AppStorage("premiumBuyerPhone") private var buyerPhone = ""
-    @State private var showUnlockInfo = false
+    @State private var highlightForm = false
 
     private var serial: String { DeviceSerial.current ?? "Not available" }
 
@@ -53,6 +53,7 @@ struct PremiumLockedView: View {
     ]
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
 
@@ -88,6 +89,52 @@ struct PremiumLockedView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer()
+                }
+
+                // One-tap unlock entry: jumps straight to the
+                // buyer details form below. In the free app there
+                // is no key field — the Premium app and licence
+                // key are sent after payment.
+                VStack(alignment: .leading, spacing: 8) {
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.45)) {
+                            proxy.scrollTo("getPremium", anchor: .top)
+                            highlightForm = true
+                        }
+                        DispatchQueue.main.asyncAfter(
+                            deadline: .now() + 2.5
+                        ) {
+                            withAnimation(.easeOut(duration: 0.4)) {
+                                highlightForm = false
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "lock.open.fill")
+                            Text("Unlock Premium")
+                                .bold()
+                        }
+                        .font(.title3)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 26)
+                        .padding(.vertical, 12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12)
+                                .fill(Color.orange)
+                        )
+                    }
+                    .buttonStyle(PlainButtonStyle())
+                    .keyboardShortcut(.defaultAction)
+
+                    Text("Press \"Unlock Premium\" and fill your "
+                        + "details below. After payment you will "
+                        + "receive the Premium app with a licence key "
+                        + "made only for your Gmail and this Mac — "
+                        + "paste that key in the Premium app to "
+                        + "unlock the Drive Downloader.")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 // Benefits
@@ -136,35 +183,26 @@ struct PremiumLockedView: View {
                         serial: serial
                     )
                 }
+                .id("getPremium")
+                .padding(4)
+                .background(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(
+                            highlightForm ? Color.orange : Color.clear,
+                            lineWidth: 3
+                        )
+                )
 
-                // Unlock
-                VStack(alignment: .leading, spacing: 8) {
-                    Button("Unlock Premium") {
-                        showUnlockInfo = true
-                    }
-                    .controlSize(.large)
-                    .keyboardShortcut(.defaultAction)
-
-                    Text("ZIP extraction stays free forever. Premium unlocks the "
-                        + "Google Drive Downloader.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
+                Text("ZIP extraction stays free forever. Premium "
+                    + "unlocks the Google Drive Downloader and "
+                    + "unlimited extraction in the Premium app.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
 
                 Spacer()
             }
             .padding(20)
         }
-        .alert(isPresented: $showUnlockInfo) {
-            Alert(
-                title: Text("ZIPGuru Premium"),
-                message: Text("Please fill your name, Gmail and phone on "
-                    + "this screen, then press \"Send Details by Email\" "
-                    + "or \"Copy My Details\" after payment. You will "
-                    + "receive the Premium app with a licence key made "
-                    + "only for your Gmail and this Mac."),
-                dismissButton: .default(Text("OK"))
-            )
         }
     }
 }
